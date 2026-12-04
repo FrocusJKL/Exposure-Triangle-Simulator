@@ -1,0 +1,54 @@
+/**
+ * Breakpoints follow a mobile-first strategy. Mixins are intentionally tiny:
+ * the design system should not grow a second, hidden API.
+ */
+
+$breakpoints: (
+  "sm": 30rem,
+  // 480px
+  "md": 48rem,
+  // 768px
+  "lg": 64rem,
+  // 1024px
+  "xl": 80rem,
+  // 1280px
+  "2xl": 100rem, // 1600px
+);
+
+@mixin from($breakpoint) {
+  @if map-has-key($breakpoints, $breakpoint) {
+    @media (min-width: map-get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  } @else {
+    @error 'Unknown breakpoint: #{$breakpoint}';
+  }
+}
+
+@mixin until($breakpoint) {
+  @if map-has-key($breakpoints, $breakpoint) {
+    @media (max-width: (map-get($breakpoints, $breakpoint) - 0.0625rem)) {
+      @content;
+    }
+  } @else {
+    @error 'Unknown breakpoint: #{$breakpoint}';
+  }
+}
+
+@mixin surface($elevation: 1) {
+  background: var(--surface-#{$elevation});
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+@mixin focus-ring {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

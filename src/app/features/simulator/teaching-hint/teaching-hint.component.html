@@ -1,0 +1,16 @@
+<aside
+  class="hint"
+  [class]="'hint hint--' + store.hint().tone"
+  role="status"
+  aria-live="polite"
+  aria-atomic="true"
+>
+  <span class="hint__icon" aria-hidden="true">
+    <app-icon [name]="icon()" [size]="18" />
+  </span>
+
+  <div class="hint__body">
+    <span class="hint__label">{{ 'hint.label' | translate: i18n.locale() }}</span>
+    <p>{{ store.hint().key | translate: i18n.locale() }}</p>
+  </div>
+</aside>

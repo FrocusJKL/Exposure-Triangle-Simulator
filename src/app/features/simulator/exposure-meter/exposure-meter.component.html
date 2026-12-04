@@ -1,0 +1,64 @@
+<section class="meter-card" aria-labelledby="meter-title">
+  <header class="meter-card__head">
+    <h2 id="meter-title">{{ 'meter.title' | translate: i18n.locale() }}</h2>
+
+    <span class="status" [class]="'status status--' + store.status()">
+      <span class="status__dot" aria-hidden="true"></span>
+      {{ statusKey() | translate: i18n.locale() }}
+    </span>
+
+    <p class="meter-card__subtitle">{{ 'meter.subtitle' | translate: i18n.locale() }}</p>
+  </header>
+
+  <div class="meter-card__body">
+    <div class="meter-card__reading" aria-hidden="true">
+      <span class="meter-card__value">{{ reading() }}</span>
+      <span class="meter-card__unit">{{ 'units.ev' | translate: i18n.locale() }}</span>
+    </div>
+
+    <div
+      class="meter"
+      role="meter"
+      aria-valuemin="-3"
+      aria-valuemax="3"
+      [attr.aria-label]="'meter.title' | translate: i18n.locale()"
+      [attr.aria-valuenow]="store.meterStops()"
+      [attr.aria-valuetext]="ariaText()"
+    >
+      <div class="meter__scale" aria-hidden="true">
+        @for (tick of ticks; track tick) {
+          <span class="meter__tick" [class.is-zero]="tick === 0">
+            {{ tick > 0 ? '+' + tick : tick }}
+          </span>
+        }
+      </div>
+
+      <div class="meter__track" aria-hidden="true">
+        <span class="meter__zero"></span>
+        <span class="meter__needle" [style.left.%]="store.meterPercent()"></span>
+      </div>
+    </div>
+  </div>
+
+  @if (isClamped()) {
+    <p class="meter-card__limit">
+      <app-icon name="alert" [size]="14" />
+      <span>{{ 'meter.beyond' | translate: i18n.locale() }}</span>
+    </p>
+  }
+
+  <dl class="meter-card__stats">
+    <div class="meter-card__stat">
+      <dt>{{ 'meter.scene' | translate: i18n.locale() }}</dt>
+      <dd>{{ sceneEv() }}</dd>
+    </div>
+    <div class="meter-card__stat">
+      <dt>{{ 'meter.settings' | translate: i18n.locale() }}</dt>
+      <dd>{{ settingsEv() }}</dd>
+    </div>
+    <div class="meter-card__stat">
+      <dt>{{ 'meter.error' | translate: i18n.locale() }}</dt>
+      <dd>{{ errorEv() }}</dd>
+    </div>
+  </dl>
+</section>

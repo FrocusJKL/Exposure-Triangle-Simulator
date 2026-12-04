@@ -1,0 +1,51 @@
+<section class="histogram" aria-labelledby="histogram-title">
+  <header class="histogram__head">
+    <div class="histogram__intro">
+      <h2 id="histogram-title">{{ 'histogram.title' | translate: i18n.locale() }}</h2>
+      <p>{{ 'histogram.subtitle' | translate: i18n.locale() }}</p>
+    </div>
+
+    <span class="histogram__icon" aria-hidden="true">
+      <app-icon name="histogram" [size]="18" />
+    </span>
+  </header>
+
+  <div class="histogram__chart" role="img" [attr.aria-label]="chart().ariaLabel">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="histogram-fill" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" style="stop-color: var(--primary); stop-opacity: 0.16" />
+          <stop offset="100%" style="stop-color: var(--accent); stop-opacity: 0.55" />
+        </linearGradient>
+      </defs>
+
+      <line class="histogram__grid" x1="25" y1="0" x2="25" y2="100" />
+      <line class="histogram__grid" x1="50" y1="0" x2="50" y2="100" />
+      <line class="histogram__grid" x1="75" y1="0" x2="75" y2="100" />
+
+      <polygon [attr.points]="chart().areaPoints" fill="url(#histogram-fill)" />
+      <polyline class="histogram__line" [attr.points]="chart().linePoints" />
+    </svg>
+  </div>
+
+  <footer class="histogram__foot">
+    <span class="histogram__edge" [class.is-clipped]="chart().shadowPct > 0">
+      <span class="histogram__edge-name">{{ 'histogram.shadows' | translate: i18n.locale() }}</span>
+      <span class="histogram__edge-value">
+        {{ chart().shadowPct }}% {{ 'histogram.clipped' | translate: i18n.locale() }}
+      </span>
+    </span>
+
+    <span
+      class="histogram__edge histogram__edge--right"
+      [class.is-clipped]="chart().highlightPct > 0"
+    >
+      <span class="histogram__edge-name">{{
+        'histogram.highlights' | translate: i18n.locale()
+      }}</span>
+      <span class="histogram__edge-value">
+        {{ chart().highlightPct }}% {{ 'histogram.clipped' | translate: i18n.locale() }}
+      </span>
+    </span>
+  </footer>
+</section>

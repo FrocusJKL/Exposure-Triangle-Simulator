@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>Exposure Triangle — Interactive Photography Simulator</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Learn how aperture, shutter speed and ISO shape a photograph. A hands-on, interactive exposure triangle simulator."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#080b12" />
+    <meta property="og:title" content="Exposure Triangle — Interactive Photography Simulator" />
+    <meta
+      property="og:description"
+      content="Learn how aperture, shutter speed and ISO shape a photograph. A hands-on, interactive exposure triangle simulator."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <script>
+      // Applies the persisted theme before the first paint to avoid a flash of the wrong theme.
+      (function () {
+        try {
+          var stored = localStorage.getItem('ets.theme');
+          var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+          var theme =
+            stored === 'light' || stored === 'dark' ? stored : prefersLight ? 'light' : 'dark';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f6fb' : '#080b12');
+        } catch (error) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+    <noscript>Please enable JavaScript to use the exposure triangle simulator.</noscript>
+  </body>
+</html>

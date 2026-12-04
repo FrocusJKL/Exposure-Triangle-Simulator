@@ -1,0 +1,31 @@
+<header class="header">
+  <div class="container header__inner">
+    <a class="brand" routerLink="/">
+      <span class="brand__mark">
+        <app-icon name="aperture" [size]="24" />
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">{{ 'app.name' | translate: i18n.locale() }}</span>
+        <span class="brand__tagline">{{ 'app.tagline' | translate: i18n.locale() }}</span>
+      </span>
+    </a>
+
+    <nav class="nav" [attr.aria-label]="'nav.label' | translate: i18n.locale()">
+      @for (link of links; track link.path) {
+        <a
+          class="nav__link"
+          [routerLink]="link.path"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          {{ link.key | translate: i18n.locale() }}
+        </a>
+      }
+    </nav>
+
+    <div class="actions">
+      <app-language-toggle />
+      <app-theme-toggle />
+    </div>
+  </div>
+</header>

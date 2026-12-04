@@ -1,0 +1,12 @@
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <app-icon name="aperture" [size]="18" />
+      <span>{{ 'app.name' | translate: i18n.locale() }}</span>
+    </div>
+
+    <p class="footer__tagline">{{ 'footer.tagline' | translate: i18n.locale() }}</p>
+
+    <p class="footer__meta">© {{ year() }} · {{ 'footer.builtWith' | translate: i18n.locale() }}</p>
+  </div>
+</footer>

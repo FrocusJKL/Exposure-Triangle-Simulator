@@ -1,0 +1,35 @@
+<section class="page">
+  <div class="container">
+    <header class="hero">
+      <p class="eyebrow">
+        <span class="eyebrow__dot" aria-hidden="true"></span>
+        {{ 'guide.eyebrow' | translate: i18n.locale() }}
+      </p>
+      <h1>{{ 'guide.title' | translate: i18n.locale() }}</h1>
+      <p class="lede">{{ 'guide.subtitle' | translate: i18n.locale() }}</p>
+    </header>
+
+    <div class="grid">
+      @for (section of sections; track section.titleKey) {
+        <article class="card">
+          <span class="card__icon" aria-hidden="true">
+            <app-icon [name]="section.icon" [size]="22" />
+          </span>
+          <h2>{{ section.titleKey | translate: i18n.locale() }}</h2>
+          <p>{{ section.bodyKey | translate: i18n.locale() }}</p>
+          <p class="card__tip">{{ section.tipKey | translate: i18n.locale() }}</p>
+        </article>
+      }
+    </div>
+
+    <article class="balance">
+      <div>
+        <h2>{{ 'guide.balance.title' | translate: i18n.locale() }}</h2>
+        <p>{{ 'guide.balance.body' | translate: i18n.locale() }}</p>
+      </div>
+      <span class="balance__mark" aria-hidden="true">
+        <app-icon name="sparkle" [size]="28" />
+      </span>
+    </article>
+  </div>
+</section>

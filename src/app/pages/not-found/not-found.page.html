@@ -1,0 +1,16 @@
+<section class="page">
+  <div class="container">
+    <div class="card">
+      <span class="card__icon" aria-hidden="true">
+        <app-icon name="aperture" [size]="30" />
+      </span>
+      <p class="card__code">404</p>
+      <h1>{{ 'notFound.title' | translate: i18n.locale() }}</h1>
+      <p>{{ 'notFound.body' | translate: i18n.locale() }}</p>
+      <a class="card__action" routerLink="/">
+        <span>{{ 'notFound.action' | translate: i18n.locale() }}</span>
+        <app-icon name="arrow-right" [size]="18" />
+      </a>
+    </div>
+  </div>
+</section>

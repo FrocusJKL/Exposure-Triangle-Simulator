@@ -1,0 +1,85 @@
+@use "mixins" as *;
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 46rem;
+  margin-bottom: var(--space-8);
+}
+
+.hero h1 {
+  max-width: 18ch;
+}
+
+@include from("md") {
+  .hero {
+    margin-bottom: var(--space-10);
+  }
+}
+
+.workspace {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@include from("lg") {
+  .workspace {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-6);
+  }
+}
+
+.workspace__main,
+.workspace__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+@include from("lg") {
+  .workspace__side {
+    gap: var(--space-5);
+  }
+}
+
+.panel-skeleton {
+  @include surface(1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 18rem;
+  padding: var(--space-5);
+}
+
+.panel-skeleton__line {
+  height: 0.7rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--surface-2), var(--surface-3), var(--surface-2));
+  background-size: 200% 100%;
+  animation: panel-shimmer 1.4s linear infinite;
+}
+
+.panel-skeleton__line--short {
+  width: 45%;
+}
+
+.panel-skeleton__line:first-child {
+  width: 32%;
+  height: 1rem;
+  margin-bottom: var(--space-2);
+}
+
+@keyframes panel-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-skeleton__line {
+    animation: none;
+  }
+}

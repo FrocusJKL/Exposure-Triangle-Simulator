@@ -1,0 +1,65 @@
+<article class="control" [class]="'control control--' + parameter()">
+  <header class="control__head">
+    <span class="control__icon" aria-hidden="true">
+      <app-icon [name]="icon()" [size]="20" />
+    </span>
+
+    <div class="control__meta">
+      <label class="control__label" [for]="controlId()">{{ label() }}</label>
+      <span class="control__tradeoff" [id]="controlId() + '-tradeoff'">{{ tradeoff() }}</span>
+    </div>
+
+    <span class="control__value">{{ valueLabel() }}</span>
+  </header>
+
+  <div class="control__slider">
+    <button
+      type="button"
+      class="control__step"
+      [disabled]="!canDecrease()"
+      [attr.aria-label]="stepDownLabel()"
+      (click)="onStep(-1)"
+    >
+      <span aria-hidden="true">−</span>
+    </button>
+
+    <div class="control__range-wrap">
+      <input
+        type="range"
+        class="control__range"
+        [id]="controlId()"
+        min="0"
+        [max]="stops().length - 1"
+        step="1"
+        [value]="index()"
+        [style.--progress]="progress() + '%'"
+        [attr.aria-valuetext]="valueLabel()"
+        [attr.aria-describedby]="controlId() + '-tradeoff ' + controlId() + '-effect'"
+        (input)="onInput($event)"
+      />
+
+      <div class="control__limits" aria-hidden="true">
+        <span>{{ minLabel() }}</span>
+        <span>{{ maxLabel() }}</span>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="control__step"
+      [disabled]="!canIncrease()"
+      [attr.aria-label]="stepUpLabel()"
+      (click)="onStep(1)"
+    >
+      <span aria-hidden="true">+</span>
+    </button>
+  </div>
+
+  <div class="control__effect" [id]="controlId() + '-effect'">
+    <span class="control__effect-label">{{ effectLabel() }}</span>
+    <span class="control__effect-track" aria-hidden="true">
+      <span class="control__effect-fill" [style.width]="effectWidth()"></span>
+    </span>
+    <span class="control__effect-value">{{ effectValue() }}</span>
+  </div>
+</article>

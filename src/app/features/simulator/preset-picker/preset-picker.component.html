@@ -1,0 +1,36 @@
+<section class="presets" aria-labelledby="presets-title">
+  <header class="presets__head">
+    <div class="presets__intro">
+      <h2 id="presets-title">{{ 'presets.title' | translate: i18n.locale() }}</h2>
+      <p>{{ descriptionKey() | translate: i18n.locale() }}</p>
+    </div>
+
+    @if (isCustom()) {
+      <span class="presets__badge">{{ 'presets.custom' | translate: i18n.locale() }}</span>
+    }
+  </header>
+
+  <div
+    class="presets__grid"
+    role="group"
+    [attr.aria-label]="'presets.title' | translate: i18n.locale()"
+  >
+    @for (preset of presets(); track preset.preset.id) {
+      <button
+        type="button"
+        class="preset"
+        [class.is-active]="selectedId() === preset.preset.id"
+        [attr.aria-pressed]="selectedId() === preset.preset.id"
+        [attr.title]="preset.description"
+        (click)="select(preset.preset.id)"
+      >
+        <span class="preset__name">{{ preset.name }}</span>
+        <span class="preset__settings">{{ preset.settings }}</span>
+
+        @if (selectedId() === preset.preset.id) {
+          <span class="preset__dot" aria-hidden="true"></span>
+        }
+      </button>
+    }
+  </div>
+</section>

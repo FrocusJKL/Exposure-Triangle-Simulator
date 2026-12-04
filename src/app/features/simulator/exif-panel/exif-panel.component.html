@@ -1,0 +1,21 @@
+<section class="exif" aria-labelledby="exif-title">
+  <header class="exif__head">
+    <span class="exif__icon" aria-hidden="true">
+      <app-icon name="camera" [size]="18" />
+    </span>
+
+    <div class="exif__intro">
+      <h2 id="exif-title">{{ 'exif.title' | translate: i18n.locale() }}</h2>
+      <p>{{ 'exif.subtitle' | translate: i18n.locale() }}</p>
+    </div>
+  </header>
+
+  <dl class="exif__rows">
+    @for (row of rows(); track row.key) {
+      <div class="exif__row">
+        <dt>{{ row.label }}</dt>
+        <dd>{{ row.value }}</dd>
+      </div>
+    }
+  </dl>
+</section>

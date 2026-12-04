@@ -1,0 +1,37 @@
+<section class="page">
+  <div class="container">
+    <header class="hero">
+      <p class="eyebrow">
+        <span class="eyebrow__dot" aria-hidden="true"></span>
+        {{ 'simulator.eyebrow' | translate: i18n.locale() }}
+      </p>
+      <h1>{{ 'simulator.title' | translate: i18n.locale() }}</h1>
+      <p class="lede">{{ 'simulator.subtitle' | translate: i18n.locale() }}</p>
+    </header>
+
+    <div class="workspace">
+      <div class="workspace__main">
+        <app-exposure-meter />
+        <app-control-deck />
+      </div>
+
+      <aside class="workspace__side">
+        <app-teaching-hint />
+        <app-preset-picker />
+        <app-histogram-panel />
+
+        @defer (on viewport) {
+          <app-exif-panel />
+        } @placeholder (minimum 150ms) {
+          <div class="panel-skeleton" aria-hidden="true">
+            <span class="panel-skeleton__line panel-skeleton__line--short"></span>
+            <span class="panel-skeleton__line"></span>
+            <span class="panel-skeleton__line"></span>
+            <span class="panel-skeleton__line"></span>
+            <span class="panel-skeleton__line panel-skeleton__line--short"></span>
+          </div>
+        }
+      </aside>
+    </div>
+  </div>
+</section>

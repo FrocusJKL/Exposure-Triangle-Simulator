@@ -1,0 +1,28 @@
+{
+  "name": "Exposure Triangle — Interactive Photography Simulator",
+  "short_name": "Exposure Triangle",
+  "description": "Learn how aperture, shutter speed and ISO shape a photograph with a hands-on, interactive simulator.",
+  "display": "standalone",
+  "scope": "./",
+  "start_url": "./",
+  "orientation": "any",
+  "background_color": "#080b12",
+  "theme_color": "#080b12",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["education", "photo", "photography"],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

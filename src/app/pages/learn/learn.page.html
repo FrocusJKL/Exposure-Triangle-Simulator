@@ -1,0 +1,24 @@
+<section class="page">
+  <div class="container">
+    <header class="hero">
+      <p class="eyebrow">
+        <span class="eyebrow__dot" aria-hidden="true"></span>
+        {{ 'learn.eyebrow' | translate: i18n.locale() }}
+      </p>
+      <h1>{{ 'learn.title' | translate: i18n.locale() }}</h1>
+      <p class="lede">{{ 'learn.subtitle' | translate: i18n.locale() }}</p>
+    </header>
+
+    <ol class="steps">
+      @for (step of steps; track step.index) {
+        <li class="step">
+          <span class="step__index" aria-hidden="true">{{ step.index }}</span>
+          <h2>{{ step.titleKey | translate: i18n.locale() }}</h2>
+          <p>{{ step.bodyKey | translate: i18n.locale() }}</p>
+        </li>
+      }
+    </ol>
+
+    <p class="note">{{ 'learn.note' | translate: i18n.locale() }}</p>
+  </div>
+</section>

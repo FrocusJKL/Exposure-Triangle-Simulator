@@ -1,0 +1,37 @@
+<section class="deck" aria-labelledby="control-deck-title">
+  <header class="deck__head">
+    <div class="deck__intro">
+      <p class="deck__eyebrow">{{ 'control.eyebrow' | translate: i18n.locale() }}</p>
+      <h2 id="control-deck-title">{{ 'control.title' | translate: i18n.locale() }}</h2>
+      <p>{{ 'control.subtitle' | translate: i18n.locale() }}</p>
+    </div>
+
+    <button type="button" class="deck__reset" (click)="reset()">
+      <app-icon name="reset" [size]="16" />
+      <span>{{ 'control.reset' | translate: i18n.locale() }}</span>
+    </button>
+  </header>
+
+  <div class="deck__controls">
+    @for (control of controls(); track control.parameter) {
+      <app-stop-control
+        [parameter]="control.parameter"
+        [label]="control.label"
+        [icon]="control.icon"
+        [stops]="control.stops"
+        [index]="control.index"
+        [valueLabel]="control.valueLabel"
+        [tradeoff]="control.tradeoff"
+        [effectLabel]="control.effectLabel"
+        [effectValue]="control.effectValue"
+        [effectPercent]="control.effectPercent"
+        [canDecrease]="control.canDecrease"
+        [canIncrease]="control.canIncrease"
+        [stepDownLabel]="control.stepDownLabel"
+        [stepUpLabel]="control.stepUpLabel"
+        (valueChange)="onValue(control.parameter, $event)"
+        (step)="onStep(control.parameter, $event)"
+      />
+    }
+  </div>
+</section>

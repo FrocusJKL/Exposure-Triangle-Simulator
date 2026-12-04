@@ -147,6 +147,9 @@ Why SVG first:
 
 ## 6. Theming and i18n
 
+- A Cupra-inspired **graphite / copper / teal** standard, documented in
+  [`COLOR_SYSTEM.md`](COLOR_SYSTEM.md). Copper marks actions, teal marks data and learning feedback,
+  and mint/amber/red are reserved for exposure status.
 - Semantic CSS custom properties (`--surface-1`, `--text-muted`, `--accent`). Themes only redefine
   tokens under `[data-theme]`.
 - An inline script in `index.html` applies the stored theme before first paint to avoid FOUC.

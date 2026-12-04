@@ -54,7 +54,7 @@ import { TranslatePipe } from '@shared/pipes/translate.pipe';
 
     .language__option.is-active {
       color: var(--primary-contrast);
-      background: var(--primary-strong);
+      background: var(--primary);
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

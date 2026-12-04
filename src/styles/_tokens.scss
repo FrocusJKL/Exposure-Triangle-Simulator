@@ -9,50 +9,63 @@
 :root {
   color-scheme: dark;
 
-  /* Brand primitives */
-  --blue-200: #c3d2ff;
-  --blue-300: #9db6ff;
-  --blue-400: #6f95ff;
-  --blue-500: #4f7dff;
-  --blue-600: #2f5ce0;
-  --blue-700: #1f43ad;
-  --orange-300: #ffc79b;
-  --orange-400: #f7b27a;
-  --orange-500: #f2a05c;
-  --orange-600: #d97f36;
+  /* Brand primitives — graphite, copper and teal (Cupra-inspired) */
+  --graphite-050: #f1f3f5;
+  --graphite-100: #d5dae0;
+  --graphite-200: #a7b0b9;
+  --graphite-300: #6f7a86;
+  --graphite-400: #4b5661;
+  --graphite-500: #303a44;
+  --graphite-600: #232b34;
+  --graphite-700: #1a2027;
+  --graphite-800: #13181e;
+  --graphite-900: #0b0e12;
+  --graphite-950: #07090c;
+  --copper-200: #f0d3bd;
+  --copper-300: #e3b28d;
+  --copper-400: #d19363;
+  --copper-500: #b87345;
+  --copper-600: #9a5a31;
+  --copper-700: #7a431f;
+  --teal-200: #bfe9ee;
+  --teal-300: #7fd4e0;
+  --teal-400: #4fb3c4;
+  --teal-500: #2f8fa3;
+  --teal-600: #1f6f80;
+  --teal-700: #14515e;
 
   /* Semantic surfaces */
-  --bg: #080b12;
-  --bg-elevated: #0c111b;
-  --surface-1: #101724;
-  --surface-2: #151e2f;
-  --surface-3: #1b263c;
-  --surface-hover: #202d46;
-  --surface-inverse: #f4f6fb;
+  --bg: #07090c;
+  --bg-elevated: #0b0e12;
+  --surface-1: #10151a;
+  --surface-2: #151b21;
+  --surface-3: #1b232a;
+  --surface-hover: #222b33;
+  --surface-inverse: #f1f3f5;
 
   /* Lines and text */
-  --border: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(148, 163, 184, 0.26);
-  --text: #e9edf5;
-  --text-secondary: #a8b3c7;
-  --text-muted: #8a97ad;
-  --text-inverse: #0d1526;
+  --border: rgba(167, 176, 185, 0.14);
+  --border-strong: rgba(167, 176, 185, 0.26);
+  --text: #eef1f4;
+  --text-secondary: #b4bdc6;
+  --text-muted: #8d99a4;
+  --text-inverse: #0b0e12;
 
   /* Actions */
-  --primary: #4f7dff;
-  --primary-strong: #2f5ce0;
-  --primary-soft: rgba(79, 125, 255, 0.14);
-  --primary-contrast: #f7f9ff;
-  --primary-text: #9db6ff;
-  --accent: #f2a05c;
-  --accent-soft: rgba(242, 160, 92, 0.14);
-  --accent-text: #f2a05c;
-  --success: #4ade80;
-  --success-soft: rgba(74, 222, 128, 0.12);
-  --warning: #fbbf24;
-  --warning-soft: rgba(251, 191, 36, 0.12);
-  --danger: #f87171;
-  --danger-soft: rgba(248, 113, 113, 0.12);
+  --primary: #b87345;
+  --primary-strong: #9a5a31;
+  --primary-soft: rgba(184, 115, 69, 0.16);
+  --primary-contrast: #140f0b;
+  --primary-text: #e3b28d;
+  --accent: #4fb3c4;
+  --accent-soft: rgba(79, 179, 196, 0.14);
+  --accent-text: #7fd4e0;
+  --success: #5ed6a0;
+  --success-soft: rgba(94, 214, 160, 0.12);
+  --warning: #f0b45e;
+  --warning-soft: rgba(240, 180, 94, 0.12);
+  --danger: #f07373;
+  --danger-soft: rgba(240, 115, 115, 0.12);
 
   /* Elevation */
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
@@ -129,29 +142,29 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  --bg: #f4f6fb;
-  --bg-elevated: #eef1f8;
+  --bg: #f3f1ee;
+  --bg-elevated: #ece9e5;
   --surface-1: #ffffff;
-  --surface-2: #f7f9fc;
-  --surface-3: #eef2f9;
-  --surface-hover: #e9effa;
-  --surface-inverse: #0d1526;
+  --surface-2: #f8f6f3;
+  --surface-3: #efebe6;
+  --surface-hover: #e9e4dd;
+  --surface-inverse: #12161b;
 
-  --border: rgba(15, 23, 42, 0.1);
-  --border-strong: rgba(15, 23, 42, 0.2);
-  --text: #0d1526;
-  --text-secondary: #46536b;
-  --text-muted: #5b6779;
-  --text-inverse: #f4f6fb;
+  --border: rgba(28, 32, 36, 0.12);
+  --border-strong: rgba(28, 32, 36, 0.22);
+  --text: #171a1e;
+  --text-secondary: #495057;
+  --text-muted: #626b74;
+  --text-inverse: #f5f3f0;
 
-  --primary: #1f4fd8;
-  --primary-strong: #173db0;
-  --primary-soft: rgba(31, 79, 216, 0.1);
+  --primary: #a45c2a;
+  --primary-strong: #84471e;
+  --primary-soft: rgba(164, 92, 42, 0.1);
   --primary-contrast: #ffffff;
-  --primary-text: #173db0;
-  --accent: #c2651b;
-  --accent-soft: rgba(194, 101, 27, 0.12);
-  --accent-text: #a9540f;
+  --primary-text: #8a4a1e;
+  --accent: #0f6f80;
+  --accent-soft: rgba(15, 111, 128, 0.1);
+  --accent-text: #0b5a68;
   --success: #116c33;
   --success-soft: rgba(17, 108, 51, 0.1);
   --warning: #8a5306;

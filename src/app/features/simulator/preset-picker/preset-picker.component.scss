@@ -154,12 +154,12 @@
   }
 
   .preset__body {
-    padding: 0.3rem 0.35rem;
+    padding: 0.3rem;
   }
 
   .preset__name {
-    font-size: 0.6rem;
-    letter-spacing: -0.01em;
+    font-size: clamp(0.56rem, 0.2vw + 0.4rem, 0.6rem);
+    letter-spacing: -0.02em;
   }
 
   .preset__settings {

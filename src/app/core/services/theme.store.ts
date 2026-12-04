@@ -5,8 +5,8 @@ import { Theme } from '../models/preferences.model';
 import { StorageService } from './storage.service';
 
 const THEME_COLORS: Record<Theme, string> = {
-  dark: '#080b12',
-  light: '#f4f6fb',
+  dark: '#07090c',
+  light: '#f3f1ee',
 };
 
 @Injectable({ providedIn: 'root' })

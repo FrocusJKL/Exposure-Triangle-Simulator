@@ -17,6 +17,8 @@ sensor noise are derived values, never hard-coded UI states.
 - **Signals-first Angular 20.** Standalone components, zoneless change detection, `OnPush`
   everywhere and a single signal store.
 - **Bilingual UI.** English and Spanish dictionaries with compile-time key coverage.
+- **Graphite, copper and teal.** A Cupra-inspired colour standard with semantic tokens, dark-first
+  surfaces and AA contrast in both themes.
 - **Dark and light themes.** Semantic design tokens; no component knows which theme is active.
 - **PWA ready.** Manifest, service worker and self-hosted Inter variable font.
 - **Accessible by construction.** Native range inputs, a `role="meter"` exposure readout, live
@@ -76,8 +78,8 @@ meter           = clamp(exposureError, −3, +3)
 | Noise          | Normalised ISO curve (1.8 perceptual exponent) between ISO 100 and ISO 12800                  |
 | Histogram      | Scene luminance distribution shifted by exposure error, with clipping at both ends            |
 
-See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the full design and the ADRs in
-[`docs/adr`](docs/adr).
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the full design, the ADRs in
+[`docs/adr`](docs/adr) and [`docs/COLOR_SYSTEM.md`](docs/COLOR_SYSTEM.md) for the colour standard.
 
 ## Roadmap
 

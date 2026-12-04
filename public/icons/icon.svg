@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Exposure Triangle">
-  <rect width="512" height="512" rx="112" fill="#080b12" />
-  <circle cx="256" cy="256" r="152" fill="none" stroke="#4f7dff" stroke-width="24" />
+  <rect width="512" height="512" rx="112" fill="#07090c" />
+  <circle cx="256" cy="256" r="152" fill="none" stroke="#b87345" stroke-width="24" />
   <path
     d="M256 104a152 152 0 0 1 131.6 76"
     fill="none"
-    stroke="#f2a05c"
+    stroke="#4fb3c4"
     stroke-width="24"
     stroke-linecap="round"
   />
-  <circle cx="256" cy="256" r="60" fill="#4f7dff" />
-  <circle cx="256" cy="256" r="24" fill="#080b12" />
+  <circle cx="256" cy="256" r="60" fill="#b87345" />
+  <circle cx="256" cy="256" r="24" fill="#07090c" />
 </svg>

@@ -10,7 +10,7 @@
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background: #070a10;
+  background: #07090c;
   box-shadow: var(--shadow-md);
   aspect-ratio: 16 / 9;
   isolation: isolate;
@@ -80,8 +80,8 @@
   padding: 0.3rem 0.55rem;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: var(--radius-pill);
-  background: rgba(8, 11, 18, 0.52);
-  color: #f4f6fb;
+  background: rgba(7, 9, 12, 0.52);
+  color: #f1f3f5;
   font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -105,7 +105,7 @@
 
 .scene__chip--custom {
   border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  color: #ffd9b8;
+  color: var(--accent-text);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -115,7 +115,7 @@
   height: 0.35rem;
   border-radius: 50%;
   background: var(--success);
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.18);
+  box-shadow: 0 0 0 3px rgba(94, 214, 160, 0.18);
 }
 
 .scene__chip--ev {
@@ -133,8 +133,8 @@
   padding: 0.3rem 0.55rem;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-pill);
-  background: rgba(8, 11, 18, 0.52);
-  color: #e9edf5;
+  background: rgba(7, 9, 12, 0.52);
+  color: #eef1f4;
   font-family: var(--font-mono);
   font-size: 0.64rem;
   font-variant-numeric: tabular-nums;

@@ -5,6 +5,7 @@ import { ExifPanelComponent } from '@features/simulator/exif-panel/exif-panel.co
 import { ExposureMeterComponent } from '@features/simulator/exposure-meter/exposure-meter.component';
 import { HistogramPanelComponent } from '@features/simulator/histogram-panel/histogram-panel.component';
 import { PresetPickerComponent } from '@features/simulator/preset-picker/preset-picker.component';
+import { SceneViewportComponent } from '@features/simulator/scene-viewport/scene-viewport.component';
 import { TeachingHintComponent } from '@features/simulator/teaching-hint/teaching-hint.component';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
 
@@ -12,6 +13,7 @@ import { TranslatePipe } from '@shared/pipes/translate.pipe';
   selector: 'app-simulator-page',
   imports: [
     TranslatePipe,
+    SceneViewportComponent,
     ExposureMeterComponent,
     ControlDeckComponent,
     TeachingHintComponent,

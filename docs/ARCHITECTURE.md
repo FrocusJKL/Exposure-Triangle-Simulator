@@ -49,20 +49,27 @@ Settings ──────────> ISO noise model ───────�
 Everything else is a `computed`. Changing one control invalidates only the derivations that depend
 on it, and the zoneless scheduler renders once.
 
-### Workspace composition (Phase 2)
+### Workspace composition (Phase 3)
+
+At `xl` the simulator is a no-scroll, three-column workspace. The intro compresses to a single
+compact header, the footer is hidden and the rails scroll internally.
 
 ```
 SimulatorPage
-├─ ExposureMeter      role="meter", ±3 EV scale, scene/settings/difference stats
-├─ ControlDeck        three StopControl sliders + reset
-├─ TeachingHint       live region, tone-driven icon and copy
-├─ PresetPicker       eight scenarios, active state and Custom badge
-├─ HistogramPanel     64-bin SVG curve, shadow/highlight clipping
-└─ ExifPanel          deferred with @defer (on viewport), Lightroom-style rows
+├─ PresetPicker       eight thumbnail frames in a single row above the scene
+├─ SceneViewport      layered SVG street scene driven by ExposureAnalysis
+├─ rail--controls
+│  └─ ControlDeck     three StopControl sliders + reset, stretched to the rail height
+└─ rail--learn
+   ├─ ExposureMeter   role="meter", ±3 EV scale, scene/settings/difference stats
+   ├─ TeachingHint    live region, tone-driven icon and copy
+   ├─ HistogramPanel  64-bin SVG curve, shadow/highlight clipping
+   └─ ExifPanel       deferred with @defer (on viewport), Lightroom-style rows
 ```
 
-Each panel is presentational: it injects `ExposureStore` and `I18nService`, derives a view model
-with `computed`, and emits intents back to the store. `StopControl` is the only component that
+Below `xl` the workspace collapses to two columns (`lg`) and then a single column with the scene
+first. Each panel is presentational: it injects `ExposureStore` and `I18nService`, derives a view
+model with `computed`, and emits intents back to the store. `StopControl` is the only component that
 knows about stop indices; it converts a native range position into the canonical photographic value
 before emitting, so the store stays free of slider concerns.
 
@@ -89,9 +96,10 @@ c(d) = (f² / N) · |d − s| / (d · (s − f))     [mm]
 blurPx = c / sensorWidth · viewportWidth
 ```
 
-Focus is always on the subject. Each scene layer has its own distance, so wide apertures blur the
-background and the foreground independently. The full-frame circle of confusion (0.03 mm) is the
-reference; sensor formats are an extension point.
+Focus is always on the subject. Each scene layer has its own distance (`backgroundDistanceM`,
+`midgroundDistanceM`, `foregroundDistanceM`), so wide apertures blur the skyline, street furniture
+and foreground bokeh independently. The full-frame circle of confusion (0.03 mm) is the reference;
+sensor formats are an extension point.
 
 ### Motion
 
@@ -112,17 +120,30 @@ pushed outside `[0, 1]` piles up on the corresponding edge, which is how clippin
 
 ## 5. Rendering strategy
 
-The scene is a **layered SVG illustration** (sky, buildings, foliage/bokeh, subject, foreground).
-Each layer receives its own blur from the DOF model, brightness comes from the exposure model, and
-noise is a cached canvas texture regenerated only when the ISO bucket changes.
+The scene is a **layered SVG illustration**: sky and stars, far skyline, midground buildings and
+street furniture, road and crosswalk, moving cars and pedestrian, and out-of-focus foreground
+bokeh. One master street scene is re-lit per preset through `SCENE_PALETTES`, a pure presentation
+map keyed by `SceneLighting`. Palettes never own physics: distances, EV and motion live in the scene
+profile.
+
+The renderer consumes only `ExposureAnalysis`:
+
+- Far, midground and foreground groups each receive a `feGaussianBlur` from the DOF model.
+- The moving group receives a directional motion blur.
+- `feComponentTransfer` applies the brightness slope and a `feColorMatrix` adjusts saturation.
+- White/black veils communicate clipping beyond the ±3 EV meter, a vignette frames the shot and a
+  rain tile overlays the overcast scenes.
+- Grain is a single 140 px SVG turbulence tile used as a repeating background; only its opacity
+  changes with ISO, so the texture is rasterised once by the browser.
 
 Why SVG first:
 
 - No licensing or asset-pipeline cost.
 - Crisp at any DPR and responsive without raster variants.
 - Per-layer filters map naturally to depth.
-- The renderer sits behind a `SceneRenderer` contract, so a WebGL implementation (true bokeh with a
-  depth map, per-pixel motion blur) is an additive change.
+- The renderer is isolated inside `SceneViewportComponent`, so a WebGL implementation (true bokeh
+  with a depth map, per-pixel motion blur) can replace it without touching the store or the
+  controls.
 
 ## 6. Theming and i18n
 
@@ -149,15 +170,18 @@ Why SVG first:
 - Route-level lazy loading for everything except the landing simulator.
 - `@defer (on viewport)` for the EXIF panel, which splits into its own lazy chunk; the histogram
   stays eager because it is core feedback.
-- Grain textures cached per ISO bucket; blur values are discrete stops.
+- One grain tile reused at every ISO; only its opacity animates. Blur values are discrete stops.
 - Budgets enforced by the Angular builder.
 
 ## 9. Testing
 
 - Pure utilities: EV, DOF, motion, noise, histogram, stop navigation, hint selection.
 - Store: preset balance, one-stop behaviour, custom state, boundaries.
-- Component tests: exposure meter, control deck, stop control, preset picker and histogram panel.
-- 57 specs in total, run with Karma/Jasmine and ChromeHeadless for CI (`npm run test:ci`).
+- Component tests: exposure meter, control deck, stop control, preset picker, histogram panel and
+  scene viewport (palette changes, grain, exposure veil, depth-of-field filters).
+- Scene data tests: every lighting mood has a complete palette and every scene has a midground
+  between the subject and the skyline.
+- 66 specs in total, run with Karma/Jasmine and ChromeHeadless for CI (`npm run test:ci`).
 
 ## 10. Extension points
 

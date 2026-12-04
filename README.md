@@ -4,14 +4,16 @@ An interactive photography lab that teaches how **aperture**, **shutter speed** 
 photograph. Every control feeds a small physical model: exposure, depth of field, motion blur and
 sensor noise are derived values, never hard-coded UI states.
 
-> **Status:** the interactive workspace is live: exposure meter, stop-by-stop controls, presets,
-> live histogram, EXIF panel and teaching hints. The layered scene renderer and the learning
-> challenges are the next milestones.
+> **Status:** the interactive workspace is live: a full-height three-column lab with a layered SVG
+> street scene, exposure meter, stop-by-stop controls, presets, live histogram, EXIF panel and
+> teaching hints. Animations, learning challenges and the final audit are the next milestones.
 
 ## Highlights
 
 - **Real photographic model.** EV100, exposure error, circle of confusion and motion trail are
   computed from first principles in pure TypeScript functions.
+- **Living frame.** One illustrated street scene is re-lit per preset; depth-of-field blur, motion
+  trail, exposure clipping, vignette and ISO grain all react to the current settings.
 - **Signals-first Angular 20.** Standalone components, zoneless change detection, `OnPush`
   everywhere and a single signal store.
 - **Bilingual UI.** English and Spanish dictionaries with compile-time key coverage.
@@ -67,34 +69,34 @@ exposureError   = EV100(scene) − EV100(settings)
 meter           = clamp(exposureError, −3, +3)
 ```
 
-| Derived value   | Model                                                                              |
-| --------------- | ---------------------------------------------------------------------------------- |
-| Background blur | Circle of confusion `c = (f²/N)·                                                   | d−s | / (d·(s−f))`, scaled to viewport pixels |
-| Motion blur     | Sensor-plane speed `v·f/d` multiplied by exposure time and a panning factor        |
-| Noise           | Normalised ISO curve (1.8 perceptual exponent) between ISO 100 and ISO 12800       |
-| Histogram       | Scene luminance distribution shifted by exposure error, with clipping at both ends |
+| Derived value  | Model                                                                                         |
+| -------------- | --------------------------------------------------------------------------------------------- |
+| Depth of field | Circle of confusion `c = (f²/N)· \| d−s \| / (d·(s−f))`, per layer, scaled to viewport pixels |
+| Motion blur    | Sensor-plane speed `v·f/d` multiplied by exposure time and a panning factor                   |
+| Noise          | Normalised ISO curve (1.8 perceptual exponent) between ISO 100 and ISO 12800                  |
+| Histogram      | Scene luminance distribution shifted by exposure error, with clipping at both ends            |
 
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the full design and the ADRs in
 [`docs/adr`](docs/adr).
 
 ## Roadmap
 
-| Phase | Scope                                                                | State   |
-| ----- | -------------------------------------------------------------------- | ------- |
-| 0     | Foundations: tooling, design tokens, themes, shell, i18n, PWA        | Done    |
-| 1     | Simulation core: constants, pure physics, signal store, tests        | Done    |
-| 2     | Control deck: meter, sliders, presets, histogram, EXIF, live hints   | Done    |
-| 3     | Scene renderer: layered SVG, exposure, depth of field, motion, noise | Next    |
-| 4     | Animations and didactic polish                                       | Planned |
-| 5     | Learning mode with graded challenges and local progress              | Planned |
-| 6     | Accessibility audit, performance budget, deployment                  | Planned |
+| Phase | Scope                                                              | State   |
+| ----- | ------------------------------------------------------------------ | ------- |
+| 0     | Foundations: tooling, design tokens, themes, shell, i18n, PWA      | Done    |
+| 1     | Simulation core: constants, pure physics, signal store, tests      | Done    |
+| 2     | Control deck: meter, sliders, presets, histogram, EXIF, live hints | Done    |
+| 3     | Full-height workspace + layered SVG scene renderer                 | Done    |
+| 4     | Animations and didactic polish                                     | Next    |
+| 5     | Learning mode with graded challenges and local progress            | Planned |
+| 6     | Accessibility audit, performance budget, deployment                | Planned |
 
 ## Testing
 
 The domain layer is covered by unit tests that run without a browser: EV maths, Sunny 16
 validation, depth of field, motion blur, ISO noise, histogram clipping, stop navigation and the
-store's derived state. Phase 2 adds component specs for the exposure meter, control deck, stop
-control, preset picker and histogram panel — 57 tests in total.
+store's derived state. Phase 3 adds component specs for the scene viewport, palette completeness and
+midground blur, alongside the existing panel specs — 66 tests in total.
 
 ## License
 

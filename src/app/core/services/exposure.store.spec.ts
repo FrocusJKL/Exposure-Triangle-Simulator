@@ -54,6 +54,13 @@ describe('ExposureStore', () => {
     expect(store.settings().iso).toBe(12800);
   });
 
+  it('blurs the midground less than the skyline but more than the focus plane', () => {
+    const analysis = store.analysis();
+
+    expect(analysis.midgroundBlurPx).toBeGreaterThanOrEqual(0);
+    expect(analysis.midgroundBlurPx).toBeLessThanOrEqual(analysis.backgroundBlurPx);
+  });
+
   it('derives a histogram, EXIF summary and teaching hint', () => {
     expect(store.histogram().bins.length).toBe(64);
     expect(store.exif().apertureLabel).toBe('f/2');

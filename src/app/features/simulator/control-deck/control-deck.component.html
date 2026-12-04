@@ -6,7 +6,13 @@
       <p>{{ 'control.subtitle' | translate: i18n.locale() }}</p>
     </div>
 
-    <button type="button" class="deck__reset" (click)="reset()">
+    <button
+      type="button"
+      class="deck__reset"
+      [attr.aria-label]="'control.reset' | translate: i18n.locale()"
+      [attr.title]="'control.reset' | translate: i18n.locale()"
+      (click)="reset()"
+    >
       <app-icon name="reset" [size]="16" />
       <span>{{ 'control.reset' | translate: i18n.locale() }}</span>
     </button>

@@ -28,6 +28,10 @@ export const EN = {
   'simulator.title': 'See what every stop actually does.',
   'simulator.subtitle':
     'Adjust aperture, shutter speed and ISO, then watch light, depth and motion respond in real time.',
+  'scene.label': 'Scene',
+  'scene.badge': 'Simulated',
+  'scene.alt':
+    'Illustrated street scene that reacts to the current exposure, depth of field, motion and ISO noise.',
   'meter.title': 'Exposure meter',
   'meter.subtitle': 'Scene light measured against your settings.',
   'meter.scene': 'Scene EV',
@@ -176,6 +180,10 @@ export const ES: Record<TranslationKey, string> = {
   'simulator.title': 'Descubre qué hace cada paso de luz.',
   'simulator.subtitle':
     'Ajusta apertura, velocidad de obturación e ISO y observa cómo responden la luz, la profundidad y el movimiento en tiempo real.',
+  'scene.label': 'Escena',
+  'scene.badge': 'Simulado',
+  'scene.alt':
+    'Escena urbana ilustrada que reacciona a la exposición, la profundidad de campo, el movimiento y el ruido ISO actuales.',
   'meter.title': 'Exposímetro',
   'meter.subtitle': 'La luz de la escena medida contra tus ajustes.',
   'meter.scene': 'EV de escena',

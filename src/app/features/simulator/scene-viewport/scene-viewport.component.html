@@ -1,0 +1,420 @@
+<div class="scene">
+  <svg
+    class="scene__svg"
+    viewBox="0 0 1600 900"
+    preserveAspectRatio="xMidYMid slice"
+    role="img"
+    [attr.aria-label]="ariaLabel()"
+  >
+    <defs>
+      <linearGradient id="scene-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" [attr.stop-color]="palette().skyTop" />
+        <stop offset="100%" [attr.stop-color]="palette().skyBottom" />
+      </linearGradient>
+
+      <radialGradient id="scene-sun-glow">
+        <stop offset="0%" [attr.stop-color]="palette().sunGlow" stop-opacity="0.9" />
+        <stop offset="100%" [attr.stop-color]="palette().sunGlow" stop-opacity="0" />
+      </radialGradient>
+
+      <radialGradient id="scene-lamp-glow">
+        <stop offset="0%" [attr.stop-color]="palette().lampGlow" stop-opacity="0.9" />
+        <stop offset="100%" [attr.stop-color]="palette().lampGlow" stop-opacity="0" />
+      </radialGradient>
+
+      <linearGradient id="scene-road" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" [attr.stop-color]="palette().roadTop" />
+        <stop offset="100%" [attr.stop-color]="palette().roadBottom" />
+      </linearGradient>
+
+      <pattern id="scene-windows-far" width="30" height="34" patternUnits="userSpaceOnUse">
+        <rect width="30" height="34" [attr.fill]="palette().farBuilding" />
+        <rect
+          x="5"
+          y="7"
+          width="7"
+          height="9"
+          rx="1"
+          [attr.fill]="palette().window"
+          [attr.opacity]="palette().windowLit * 0.5"
+        />
+        <rect
+          x="18"
+          y="7"
+          width="7"
+          height="9"
+          rx="1"
+          [attr.fill]="palette().window"
+          [attr.opacity]="palette().windowLit * 0.24"
+        />
+        <rect
+          x="5"
+          y="23"
+          width="7"
+          height="7"
+          rx="1"
+          [attr.fill]="palette().window"
+          [attr.opacity]="palette().windowLit * 0.36"
+        />
+      </pattern>
+
+      <pattern id="scene-windows-mid" width="44" height="50" patternUnits="userSpaceOnUse">
+        <rect width="44" height="50" [attr.fill]="palette().midBuilding" />
+        <rect
+          x="8"
+          y="10"
+          width="11"
+          height="15"
+          rx="1.5"
+          [attr.fill]="palette().window"
+          [attr.opacity]="palette().windowLit * 0.7"
+        />
+        <rect
+          x="27"
+          y="10"
+          width="9"
+          height="15"
+          rx="1.5"
+          [attr.fill]="palette().window"
+          [attr.opacity]="palette().windowLit * 0.3"
+        />
+        <rect
+          x="8"
+          y="34"
+          width="9"
+          height="10"
+          rx="1.5"
+          [attr.fill]="palette().window"
+          [attr.opacity]="palette().windowLit * 0.45"
+        />
+      </pattern>
+
+      <pattern
+        id="scene-rain"
+        width="30"
+        height="30"
+        patternUnits="userSpaceOnUse"
+        patternTransform="rotate(16)"
+      >
+        <line x1="0" y1="0" x2="0" y2="15" stroke="#dfe9f2" stroke-width="1.4" opacity="0.5" />
+      </pattern>
+
+      <filter id="scene-blur-far" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur [attr.stdDeviation]="blurFar()" />
+      </filter>
+
+      <filter id="scene-blur-mid" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur [attr.stdDeviation]="blurMid()" />
+      </filter>
+
+      <filter id="scene-blur-foreground" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur [attr.stdDeviation]="blurForeground()" />
+      </filter>
+
+      <filter id="scene-motion" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur [attr.stdDeviation]="motionDeviation()" />
+      </filter>
+
+      <filter id="scene-exposure" x="-10%" y="-10%" width="120%" height="120%">
+        <feComponentTransfer>
+          <feFuncR type="linear" [attr.slope]="brightness()" />
+          <feFuncG type="linear" [attr.slope]="brightness()" />
+          <feFuncB type="linear" [attr.slope]="brightness()" />
+        </feComponentTransfer>
+        <feColorMatrix type="saturate" [attr.values]="saturation()" />
+      </filter>
+    </defs>
+
+    <g filter="url(#scene-exposure)">
+      <!-- Sky -->
+      <rect width="1600" height="620" fill="url(#scene-sky)" />
+
+      <g [attr.opacity]="palette().starOpacity">
+        @for (star of stars; track $index) {
+          <circle [attr.cx]="star[0]" [attr.cy]="star[1]" [attr.r]="star[2]" fill="#f4f7ff" />
+        }
+      </g>
+
+      <circle cx="1210" cy="170" r="190" fill="url(#scene-sun-glow)" />
+      <circle cx="1210" cy="170" r="46" [attr.fill]="palette().sun" />
+
+      <g [attr.fill]="palette().cloud" [attr.opacity]="palette().cloudOpacity">
+        <ellipse cx="320" cy="170" rx="120" ry="26" />
+        <ellipse cx="408" cy="150" rx="82" ry="22" />
+        <ellipse cx="900" cy="122" rx="142" ry="24" />
+        <ellipse cx="1002" cy="146" rx="92" ry="20" />
+        <ellipse cx="620" cy="220" rx="104" ry="18" />
+        <ellipse cx="1380" cy="196" rx="96" ry="17" />
+      </g>
+
+      <!-- Far skyline -->
+      <g filter="url(#scene-blur-far)">
+        <rect x="-20" y="350" width="110" height="260" fill="url(#scene-windows-far)" />
+        <rect x="80" y="300" width="90" height="310" fill="url(#scene-windows-far)" />
+        <rect x="160" y="380" width="140" height="230" fill="url(#scene-windows-far)" />
+        <rect x="290" y="330" width="100" height="280" fill="url(#scene-windows-far)" />
+        <rect x="380" y="400" width="120" height="210" fill="url(#scene-windows-far)" />
+        <rect x="490" y="360" width="90" height="250" fill="url(#scene-windows-far)" />
+        <rect x="570" y="320" width="130" height="290" fill="url(#scene-windows-far)" />
+        <rect x="690" y="390" width="100" height="220" fill="url(#scene-windows-far)" />
+        <rect x="780" y="350" width="140" height="260" fill="url(#scene-windows-far)" />
+        <rect x="910" y="310" width="90" height="300" fill="url(#scene-windows-far)" />
+        <rect x="990" y="380" width="120" height="230" fill="url(#scene-windows-far)" />
+        <rect x="1100" y="340" width="130" height="270" fill="url(#scene-windows-far)" />
+        <rect x="1220" y="300" width="100" height="310" fill="url(#scene-windows-far)" />
+        <rect x="1310" y="370" width="140" height="240" fill="url(#scene-windows-far)" />
+        <rect x="1440" y="330" width="100" height="280" fill="url(#scene-windows-far)" />
+        <rect x="1530" y="380" width="90" height="230" fill="url(#scene-windows-far)" />
+
+        <g [attr.stroke]="palette().farBuilding" stroke-width="3">
+          <line x1="125" y1="300" x2="125" y2="262" />
+          <line x1="125" y1="278" x2="146" y2="266" />
+          <line x1="125" y1="278" x2="104" y2="266" />
+          <line x1="1250" y1="300" x2="1250" y2="256" />
+          <line x1="1250" y1="274" x2="1272" y2="260" />
+          <line x1="1250" y1="274" x2="1228" y2="260" />
+        </g>
+      </g>
+
+      <!-- Midground buildings -->
+      <g filter="url(#scene-blur-mid)">
+        <rect x="40" y="440" width="150" height="170" fill="url(#scene-windows-mid)" />
+        <rect x="220" y="470" width="120" height="140" fill="url(#scene-windows-mid)" />
+        <rect x="360" y="420" width="170" height="190" fill="url(#scene-windows-mid)" />
+        <rect x="560" y="450" width="140" height="160" fill="url(#scene-windows-mid)" />
+        <rect x="740" y="430" width="180" height="180" fill="url(#scene-windows-mid)" />
+        <rect x="950" y="460" width="150" height="150" fill="url(#scene-windows-mid)" />
+        <rect x="1130" y="420" width="170" height="190" fill="url(#scene-windows-mid)" />
+        <rect x="1330" y="450" width="160" height="160" fill="url(#scene-windows-mid)" />
+        <rect x="1510" y="470" width="110" height="140" fill="url(#scene-windows-mid)" />
+
+        <!-- Rooftop details -->
+        <rect x="404" y="404" width="52" height="16" [attr.fill]="palette().midBuilding" />
+        <rect x="1190" y="402" width="60" height="18" [attr.fill]="palette().midBuilding" />
+        <line
+          x1="1218"
+          y1="402"
+          x2="1218"
+          y2="378"
+          [attr.stroke]="palette().midBuilding"
+          stroke-width="4"
+        />
+      </g>
+
+      <!-- Street -->
+      <rect x="0" y="610" width="1600" height="48" [attr.fill]="palette().sidewalk" />
+      <rect x="0" y="654" width="1600" height="8" fill="#000000" opacity="0.18" />
+      <rect x="0" y="662" width="1600" height="238" fill="url(#scene-road)" />
+      <line
+        x1="0"
+        y1="772"
+        x2="1600"
+        y2="772"
+        [attr.stroke]="palette().lane"
+        stroke-width="6"
+        stroke-dasharray="44 34"
+        opacity="0.45"
+      />
+
+      <g [attr.fill]="palette().lane" opacity="0.82">
+        @for (stripe of crosswalk; track $index) {
+          <polygon [attr.points]="stripe" />
+        }
+      </g>
+
+      <!-- Midground street furniture -->
+      <g filter="url(#scene-blur-mid)">
+        <!-- Left lamp -->
+        <rect x="166" y="430" width="8" height="232" [attr.fill]="palette().lamp" />
+        <path
+          d="M170 434 Q170 408 206 408"
+          fill="none"
+          [attr.stroke]="palette().lamp"
+          stroke-width="7"
+          stroke-linecap="round"
+        />
+        <rect x="196" y="402" width="28" height="12" rx="4" [attr.fill]="palette().lamp" />
+        <circle cx="210" cy="410" r="86" fill="url(#scene-lamp-glow)" />
+        <circle cx="210" cy="410" r="5" [attr.fill]="palette().sun" />
+
+        <!-- Right lamp -->
+        <rect x="1426" y="430" width="8" height="232" [attr.fill]="palette().lamp" />
+        <path
+          d="M1430 434 Q1430 408 1394 408"
+          fill="none"
+          [attr.stroke]="palette().lamp"
+          stroke-width="7"
+          stroke-linecap="round"
+        />
+        <rect x="1376" y="402" width="28" height="12" rx="4" [attr.fill]="palette().lamp" />
+        <circle cx="1390" cy="410" r="86" fill="url(#scene-lamp-glow)" />
+        <circle cx="1390" cy="410" r="5" [attr.fill]="palette().sun" />
+
+        <!-- Trees -->
+        <rect x="322" y="536" width="12" height="128" [attr.fill]="palette().treeDark" />
+        <circle cx="328" cy="516" r="48" [attr.fill]="palette().tree" />
+        <circle cx="292" cy="540" r="34" [attr.fill]="palette().tree" />
+        <circle cx="362" cy="542" r="32" [attr.fill]="palette().treeDark" />
+
+        <rect x="1272" y="540" width="12" height="124" [attr.fill]="palette().treeDark" />
+        <circle cx="1278" cy="520" r="46" [attr.fill]="palette().tree" />
+        <circle cx="1244" cy="546" r="32" [attr.fill]="palette().tree" />
+        <circle cx="1310" cy="548" r="30" [attr.fill]="palette().treeDark" />
+
+        <!-- Traffic light -->
+        <rect x="556" y="474" width="8" height="188" [attr.fill]="palette().lamp" />
+        <rect x="542" y="456" width="36" height="64" rx="8" [attr.fill]="palette().lamp" />
+        <circle cx="560" cy="474" r="6" fill="#f87171" />
+        <circle cx="560" cy="490" r="6" fill="#fbbf24" opacity="0.45" />
+        <circle cx="560" cy="506" r="6" fill="#4ade80" opacity="0.35" />
+      </g>
+
+      <!-- Moving subjects: cars and pedestrian -->
+      <g filter="url(#scene-motion)">
+        <!-- Car A -->
+        <g transform="translate(352 656) scale(1.02)">
+          <path d="M18 34 L44 8 H112 L146 34 Z" [attr.fill]="palette().carA" />
+          <rect x="0" y="34" width="168" height="46" rx="15" [attr.fill]="palette().carA" />
+          <path d="M44 31 L60 14 H84 V31 Z" [attr.fill]="palette().carDark" opacity="0.72" />
+          <path d="M92 14 H108 L128 31 H92 Z" [attr.fill]="palette().carDark" opacity="0.72" />
+          <circle cx="36" cy="82" r="15" [attr.fill]="palette().carDark" />
+          <circle cx="132" cy="82" r="15" [attr.fill]="palette().carDark" />
+          <rect x="160" y="44" width="10" height="12" rx="4" fill="#ffe9b0" />
+          <rect x="-2" y="46" width="8" height="10" rx="3" fill="#ff6b6b" />
+        </g>
+
+        <!-- Car B, facing left -->
+        <g transform="translate(1278 716) scale(-1.12 1.12)">
+          <path d="M18 34 L44 8 H112 L146 34 Z" [attr.fill]="palette().carB" />
+          <rect x="0" y="34" width="168" height="46" rx="15" [attr.fill]="palette().carB" />
+          <path d="M44 31 L60 14 H84 V31 Z" [attr.fill]="palette().carDark" opacity="0.72" />
+          <path d="M92 14 H108 L128 31 H92 Z" [attr.fill]="palette().carDark" opacity="0.72" />
+          <circle cx="36" cy="82" r="15" [attr.fill]="palette().carDark" />
+          <circle cx="132" cy="82" r="15" [attr.fill]="palette().carDark" />
+          <rect x="160" y="44" width="10" height="12" rx="4" fill="#ffe9b0" />
+          <rect x="-2" y="46" width="8" height="10" rx="3" fill="#ff6b6b" />
+        </g>
+
+        <!-- Pedestrian, always at the focus plane -->
+        @if (scene().showSubject) {
+          <g
+            [attr.transform]="
+              'translate(800 862) scale(' + subjectScale() + ') translate(-800 -862)'
+            "
+          >
+            <rect
+              x="776"
+              y="800"
+              width="17"
+              height="64"
+              rx="8.5"
+              [attr.fill]="palette().subjectDark"
+            />
+            <rect
+              x="807"
+              y="800"
+              width="17"
+              height="64"
+              rx="8.5"
+              [attr.fill]="palette().subjectDark"
+            />
+            <rect
+              x="770"
+              y="856"
+              width="28"
+              height="10"
+              rx="5"
+              [attr.fill]="palette().subjectDark"
+            />
+            <rect
+              x="802"
+              y="856"
+              width="28"
+              height="10"
+              rx="5"
+              [attr.fill]="palette().subjectDark"
+            />
+
+            <path
+              d="M768 716 Q768 690 792 686 H808 Q832 690 832 716 L838 808 H762 Z"
+              [attr.fill]="palette().subject"
+            />
+            <rect x="754" y="718" width="16" height="72" rx="8" [attr.fill]="palette().subject" />
+            <rect x="830" y="718" width="16" height="72" rx="8" [attr.fill]="palette().subject" />
+
+            <circle cx="800" cy="664" r="24" [attr.fill]="palette().subjectDark" />
+            <path
+              d="M776 664 Q778 638 800 638 Q822 638 824 664 Q812 650 800 650 Q788 650 776 664 Z"
+              [attr.fill]="palette().subjectDark"
+            />
+            <rect
+              x="786"
+              y="690"
+              width="28"
+              height="10"
+              rx="5"
+              [attr.fill]="palette().lane"
+              opacity="0.8"
+            />
+          </g>
+        }
+      </g>
+
+      <!-- Out-of-focus foreground highlights -->
+      <g filter="url(#scene-blur-foreground)" style="mix-blend-mode: screen">
+        <circle cx="96" cy="806" r="58" [attr.fill]="palette().lampGlow" opacity="0.55" />
+        <circle cx="214" cy="878" r="42" [attr.fill]="palette().lampGlow" opacity="0.45" />
+        <circle cx="1492" cy="758" r="66" [attr.fill]="palette().lampGlow" opacity="0.5" />
+        <circle cx="1372" cy="864" r="46" [attr.fill]="palette().lampGlow" opacity="0.4" />
+        <circle cx="1188" cy="892" r="34" [attr.fill]="palette().lampGlow" opacity="0.35" />
+      </g>
+
+      @if (palette().rainOpacity > 0) {
+        <rect
+          width="1600"
+          height="900"
+          fill="url(#scene-rain)"
+          [attr.opacity]="palette().rainOpacity"
+        />
+      }
+    </g>
+  </svg>
+
+  <div
+    class="scene__grade"
+    [style.background]="palette().grade"
+    [style.opacity]="palette().gradeOpacity"
+  ></div>
+  <div
+    class="scene__noise"
+    [style.background-image]="noiseTexture"
+    [style.opacity]="noiseOpacity()"
+  ></div>
+  <div class="scene__veil" [style.background]="veil().color" [style.opacity]="veil().opacity"></div>
+  <div class="scene__vignette" [style.opacity]="palette().vignette"></div>
+
+  <div class="scene__hud" aria-hidden="true">
+    <div class="scene__hud-row">
+      <div class="scene__chips">
+        <span class="scene__chip">{{ sceneName() }}</span>
+        @if (isCustom()) {
+          <span class="scene__chip scene__chip--custom">
+            {{ 'presets.custom' | translate: i18n.locale() }}
+          </span>
+        }
+      </div>
+      <span class="scene__chip scene__chip--badge">
+        <span class="scene__dot"></span>
+        {{ 'scene.badge' | translate: i18n.locale() }}
+      </span>
+    </div>
+
+    <div class="scene__hud-row">
+      <span class="scene__exif">{{ exifLine() }}</span>
+      <span class="scene__chip scene__chip--ev">
+        {{ 'meter.error' | translate: i18n.locale() }}
+        <strong>{{ exposureLabel() }}</strong>
+      </span>
+    </div>
+  </div>
+</div>

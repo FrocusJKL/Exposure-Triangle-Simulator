@@ -39,6 +39,7 @@ export interface ExposureAnalysis {
   /** Normalised sensor noise, 0 (ISO 100) to 1 (ISO 12800). */
   readonly noise: number;
   readonly backgroundBlurPx: number;
+  readonly midgroundBlurPx: number;
   readonly foregroundBlurPx: number;
   readonly motionBlurPx: number;
 }

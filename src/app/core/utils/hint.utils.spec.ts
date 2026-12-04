@@ -10,6 +10,7 @@ function analysisWith(exposureError: number): ExposureAnalysis {
     brightness: 1,
     noise: 0,
     backgroundBlurPx: 0,
+    midgroundBlurPx: 0,
     foregroundBlurPx: 0,
     motionBlurPx: 0,
   };

@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { PRESETS } from '@core/constants/presets';
-import { TranslationKey } from '@core/i18n/translations';
+import { SCENE_PALETTES } from '@core/constants/scene-palettes';
+import { SCENES } from '@core/constants/scenes';
 import { Preset } from '@core/models/preset.model';
 import { PresetId } from '@core/models/scene.model';
+import { ScenePalette } from '@core/models/scene-palette.model';
 import { ExposureStore } from '@core/services/exposure.store';
 import { I18nService } from '@core/services/i18n.service';
 import { formatAperture, formatShutter } from '@core/utils/format.utils';
@@ -13,6 +15,7 @@ interface PresetView {
   readonly name: string;
   readonly description: string;
   readonly settings: string;
+  readonly palette: ScenePalette;
 }
 
 @Component({
@@ -37,11 +40,8 @@ export class PresetPickerComponent {
       settings: `${formatAperture(preset.settings.aperture)} · ${formatShutter(
         preset.settings.shutter,
       )} · ISO ${preset.settings.iso}`,
+      palette: SCENE_PALETTES[SCENES[preset.sceneId].lighting],
     })),
-  );
-
-  protected readonly descriptionKey = computed<TranslationKey>(() =>
-    this.isCustom() ? 'presets.customDescription' : this.store.preset().descriptionKey,
   );
 
   protected select(presetId: PresetId): void {

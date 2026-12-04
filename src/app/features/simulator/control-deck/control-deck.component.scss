@@ -78,3 +78,49 @@
 .deck__controls app-stop-control + app-stop-control {
   border-top: 1px solid var(--border);
 }
+
+@include from("xl") {
+  :host {
+    display: block;
+    height: 100%;
+  }
+
+  .deck {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: var(--space-4);
+  }
+
+  .deck__controls {
+    flex: 1;
+  }
+
+  .deck__controls app-stop-control {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .deck__eyebrow,
+  .deck__intro p {
+    display: none;
+  }
+
+  .deck__intro h2 {
+    font-size: var(--text-md);
+  }
+
+  .deck__head {
+    align-items: center;
+    gap: var(--space-2);
+    padding-bottom: var(--space-3);
+  }
+
+  .deck__reset {
+    padding: 0.45rem;
+  }
+
+  .deck__reset span {
+    display: none;
+  }
+}

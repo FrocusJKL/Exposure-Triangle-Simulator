@@ -1,9 +1,8 @@
 <section class="presets" aria-labelledby="presets-title">
   <header class="presets__head">
-    <div class="presets__intro">
-      <h2 id="presets-title">{{ 'presets.title' | translate: i18n.locale() }}</h2>
-      <p>{{ descriptionKey() | translate: i18n.locale() }}</p>
-    </div>
+    <h2 id="presets-title" class="presets__label">
+      {{ 'scene.label' | translate: i18n.locale() }}
+    </h2>
 
     @if (isCustom()) {
       <span class="presets__badge">{{ 'presets.custom' | translate: i18n.locale() }}</span>
@@ -11,7 +10,7 @@
   </header>
 
   <div
-    class="presets__grid"
+    class="presets__track"
     role="group"
     [attr.aria-label]="'presets.title' | translate: i18n.locale()"
   >
@@ -21,11 +20,58 @@
         class="preset"
         [class.is-active]="selectedId() === preset.preset.id"
         [attr.aria-pressed]="selectedId() === preset.preset.id"
-        [attr.title]="preset.description"
+        [attr.title]="preset.description + ' — ' + preset.settings"
         (click)="select(preset.preset.id)"
       >
-        <span class="preset__name">{{ preset.name }}</span>
-        <span class="preset__settings">{{ preset.settings }}</span>
+        <span class="preset__thumb" aria-hidden="true">
+          <svg viewBox="0 0 96 54" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient
+                [attr.id]="'preset-sky-' + preset.preset.id"
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="1"
+              >
+                <stop offset="0%" [attr.stop-color]="preset.palette.skyTop" />
+                <stop offset="100%" [attr.stop-color]="preset.palette.skyBottom" />
+              </linearGradient>
+            </defs>
+
+            <rect
+              width="96"
+              height="54"
+              [attr.fill]="'url(#preset-sky-' + preset.preset.id + ')'"
+            />
+            <circle cx="74" cy="15" r="6" [attr.fill]="preset.palette.sun" />
+            <rect x="0" y="30" width="20" height="24" [attr.fill]="preset.palette.farBuilding" />
+            <rect x="24" y="24" width="18" height="30" [attr.fill]="preset.palette.midBuilding" />
+            <rect x="46" y="32" width="22" height="22" [attr.fill]="preset.palette.farBuilding" />
+            <rect x="72" y="26" width="24" height="28" [attr.fill]="preset.palette.midBuilding" />
+            <rect x="0" y="44" width="96" height="10" [attr.fill]="preset.palette.roadTop" />
+            <rect
+              x="34"
+              y="46"
+              width="4"
+              height="6"
+              [attr.fill]="preset.palette.lane"
+              opacity="0.8"
+            />
+            <rect
+              x="58"
+              y="46"
+              width="4"
+              height="6"
+              [attr.fill]="preset.palette.lane"
+              opacity="0.8"
+            />
+          </svg>
+        </span>
+
+        <span class="preset__body">
+          <span class="preset__name">{{ preset.name }}</span>
+          <span class="preset__settings">{{ preset.settings }}</span>
+        </span>
 
         @if (selectedId() === preset.preset.id) {
           <span class="preset__dot" aria-hidden="true"></span>

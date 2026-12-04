@@ -18,9 +18,10 @@ motion blur and sensor noise. Options considered:
 
 Start with a **layered SVG illustration**. Each depth layer (far background, midground, subject,
 foreground) gets its own Gaussian blur derived from the circle-of-confusion model. Exposure is
-applied as a tone-mapped brightness plus clipping overlays. Noise is a cached canvas texture.
+applied as a tone-mapped brightness plus clipping overlays. Noise is a single cached SVG turbulence
+tile whose opacity follows the ISO model.
 
-The renderer is hidden behind a `SceneRenderer` contract so a WebGL implementation can replace it
+The renderer is isolated inside `SceneViewportComponent`, so a WebGL implementation can replace it
 without touching the store or the control deck.
 
 ## Consequences

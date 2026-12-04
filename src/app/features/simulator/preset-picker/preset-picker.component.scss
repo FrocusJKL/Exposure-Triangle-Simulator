@@ -1,94 +1,107 @@
 @use "mixins" as *;
 
 .presets {
-  @include surface(1);
-  padding: var(--space-5);
-}
-
-@include from("sm") {
-  .presets {
-    padding: var(--space-6);
-  }
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
 }
 
 .presets__head {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-3);
-  margin-bottom: var(--space-4);
-}
-
-.presets__intro {
-  display: flex;
   flex-direction: column;
-  gap: var(--space-1);
-  min-width: 0;
+  gap: 0.25rem;
+  padding-right: var(--space-3);
+  border-right: 1px solid var(--border);
 }
 
-.presets__intro h2 {
-  font-size: var(--text-lg);
-  letter-spacing: -0.02em;
-}
-
-.presets__intro p {
-  min-height: 1.4em;
+.presets__label {
   color: var(--text-muted);
-  font-size: var(--text-xs);
-  line-height: 1.4;
-}
-
-.presets__badge {
-  flex: none;
-  padding: 0.25rem 0.6rem;
-  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
-  border-radius: var(--radius-pill);
-  background: var(--accent-soft);
-  color: var(--accent-text);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-.presets__grid {
+.presets__badge {
+  align-self: flex-start;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.presets__track {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: 6.8rem;
   gap: var(--space-2);
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scroll-snap-type: x proximity;
+  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-width: thin;
 }
 
 .preset {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
-  min-width: 0;
-  padding: var(--space-3);
+  overflow: hidden;
+  padding: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--surface-2);
+  background: var(--surface-1);
   text-align: left;
+  scroll-snap-align: start;
   transition:
     border-color var(--duration-fast) var(--ease-standard),
-    background var(--duration-fast) var(--ease-standard),
-    transform var(--duration-fast) var(--ease-out);
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-standard);
 }
 
 .preset:hover {
   border-color: var(--border-strong);
-  background: var(--surface-3);
   transform: translateY(-1px);
 }
 
 .preset.is-active {
   border-color: var(--primary);
-  background: var(--primary-soft);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.preset__thumb {
+  display: block;
+  height: 2.7rem;
+  background: var(--surface-2);
+}
+
+.preset__thumb svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.preset__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  min-width: 0;
+  padding: 0.35rem 0.45rem 0.4rem;
 }
 
 .preset__name {
+  overflow: hidden;
   color: var(--text);
-  font-size: var(--text-sm);
-  font-weight: 500;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .preset.is-active .preset__name {
@@ -96,21 +109,78 @@
 }
 
 .preset__settings {
+  overflow: hidden;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.56rem;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
   line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .preset__dot {
   position: absolute;
-  top: 0.55rem;
-  right: 0.55rem;
-  width: 0.4rem;
-  height: 0.4rem;
+  top: 0.3rem;
+  right: 0.3rem;
+  width: 0.35rem;
+  height: 0.35rem;
   border-radius: 50%;
   background: var(--primary);
   box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* In the full-height workspace the strip becomes a single row of eight frames. */
+@include from("xl") {
+  .presets {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .presets__head {
+    display: none;
+  }
+
+  .presets__track {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  .preset__thumb {
+    height: 2.4rem;
+  }
+
+  .preset__body {
+    padding: 0.3rem 0.35rem;
+  }
+
+  .preset__name {
+    font-size: 0.6rem;
+    letter-spacing: -0.01em;
+  }
+
+  .preset__settings {
+    display: none;
+  }
+}
+
+@media (max-width: 30rem) {
+  .presets {
+    gap: var(--space-2);
+  }
+
+  .presets__head {
+    padding-right: var(--space-2);
+  }
+
+  .presets__track {
+    grid-auto-columns: 6.2rem;
+  }
+
+  .preset__settings {
+    font-size: 0.54rem;
+  }
 }

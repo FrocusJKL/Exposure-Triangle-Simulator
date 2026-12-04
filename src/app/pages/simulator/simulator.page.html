@@ -1,23 +1,27 @@
 <section class="page">
   <div class="container">
-    <header class="hero">
+    <header class="intro">
       <p class="eyebrow">
         <span class="eyebrow__dot" aria-hidden="true"></span>
         {{ 'simulator.eyebrow' | translate: i18n.locale() }}
       </p>
       <h1>{{ 'simulator.title' | translate: i18n.locale() }}</h1>
-      <p class="lede">{{ 'simulator.subtitle' | translate: i18n.locale() }}</p>
+      <p class="intro__lede">{{ 'simulator.subtitle' | translate: i18n.locale() }}</p>
     </header>
 
     <div class="workspace">
-      <div class="workspace__main">
-        <app-exposure-meter />
-        <app-control-deck />
-      </div>
-
-      <aside class="workspace__side">
-        <app-teaching-hint />
+      <section class="stage">
         <app-preset-picker />
+        <app-scene-viewport />
+      </section>
+
+      <aside class="rail rail--controls">
+        <app-control-deck />
+      </aside>
+
+      <aside class="rail rail--learn">
+        <app-exposure-meter />
+        <app-teaching-hint />
         <app-histogram-panel />
 
         @defer (on viewport) {

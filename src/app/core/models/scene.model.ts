@@ -21,6 +21,8 @@ export interface SceneProfile {
   /** Focus distance: the subject is always the focus point. */
   readonly subjectDistanceM: number;
   readonly backgroundDistanceM: number;
+  /** Street furniture, trees and lamps sit between the subject and the skyline. */
+  readonly midgroundDistanceM: number;
   readonly foregroundDistanceM: number;
   /** Lateral speed of the subject, used by the motion-blur model. */
   readonly subjectSpeedMps: number;

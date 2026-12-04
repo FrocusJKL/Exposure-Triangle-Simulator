@@ -1,3 +1,5 @@
+@use "mixins" as *;
+
 :host {
   display: block;
 }
@@ -224,6 +226,25 @@
   font-size: var(--text-xs);
   font-variant-numeric: tabular-nums;
   text-align: right;
+}
+
+@include from("xl") {
+  :host {
+    height: 100%;
+  }
+
+  .control {
+    justify-content: center;
+    height: 100%;
+    padding-block: var(--space-4);
+  }
+
+  .control__tradeoff {
+    overflow: visible;
+    line-height: 1.25;
+    text-overflow: clip;
+    white-space: normal;
+  }
 }
 
 @media (max-width: 30rem) {

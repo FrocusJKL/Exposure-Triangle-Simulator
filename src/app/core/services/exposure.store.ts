@@ -87,6 +87,12 @@ export class ExposureStore {
         settings.aperture,
         scene.focalLengthMm,
       ),
+      midgroundBlurPx: blurPixelsAtDistance(
+        scene.midgroundDistanceM,
+        scene.subjectDistanceM,
+        settings.aperture,
+        scene.focalLengthMm,
+      ),
       foregroundBlurPx: blurPixelsAtDistance(
         scene.foregroundDistanceM,
         scene.subjectDistanceM,

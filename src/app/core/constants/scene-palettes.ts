@@ -1,7 +1,15 @@
-import { ScenePalette } from '../models/scene-palette.model';
-import { SceneLighting } from '../models/scene.model';
+import {
+  InteriorScenePalette,
+  LandscapeScenePalette,
+  ScenePalette,
+  SceneThumb,
+  StageScenePalette,
+  StreetScenePalette,
+} from '../models/scene-palette.model';
+import { SceneLighting, SceneProfile, SceneVisual } from '../models/scene.model';
 
-const OVERCAST: ScenePalette = {
+const OVERCAST: StreetScenePalette = {
+  visual: 'street',
   skyTop: '#7e8b99',
   skyBottom: '#c2ccd5',
   sun: '#e8eef4',
@@ -33,11 +41,12 @@ const OVERCAST: ScenePalette = {
 };
 
 /**
- * One palette per lighting mood. The master street scene is re-lit from these
- * values, which is why eight very different scenarios share one illustration.
+ * Urban street palettes. The same illustration is re-lit for night, sport and
+ * rain, which is why three presets can share one composition.
  */
-export const SCENE_PALETTES: Record<SceneLighting, ScenePalette> = {
+export const STREET_PALETTES = {
   daylight: {
+    visual: 'street',
     skyTop: '#6fa8dc',
     skyBottom: '#cfe3f3',
     sun: '#fff7d6',
@@ -68,6 +77,7 @@ export const SCENE_PALETTES: Record<SceneLighting, ScenePalette> = {
     rainOpacity: 0,
   },
   golden: {
+    visual: 'street',
     skyTop: '#f2a35c',
     skyBottom: '#fbe3b8',
     sun: '#fff3c4',
@@ -99,6 +109,7 @@ export const SCENE_PALETTES: Record<SceneLighting, ScenePalette> = {
     rainOpacity: 0,
   },
   neon: {
+    visual: 'street',
     skyTop: '#060b18',
     skyBottom: '#14243d',
     sun: '#eaf1ff',
@@ -130,6 +141,7 @@ export const SCENE_PALETTES: Record<SceneLighting, ScenePalette> = {
     rainOpacity: 0,
   },
   tungsten: {
+    visual: 'street',
     skyTop: '#2a1a16',
     skyBottom: '#4b2e22',
     sun: '#ffd9a0',
@@ -160,6 +172,7 @@ export const SCENE_PALETTES: Record<SceneLighting, ScenePalette> = {
     rainOpacity: 0,
   },
   soft: {
+    visual: 'street',
     skyTop: '#a9bdd4',
     skyBottom: '#e7eef6',
     sun: '#fff4e0',
@@ -192,6 +205,7 @@ export const SCENE_PALETTES: Record<SceneLighting, ScenePalette> = {
   overcast: OVERCAST,
   rain: OVERCAST,
   stage: {
+    visual: 'street',
     skyTop: '#08040f',
     skyBottom: '#1b0b2e',
     sun: '#ff7ad9',
@@ -222,4 +236,260 @@ export const SCENE_PALETTES: Record<SceneLighting, ScenePalette> = {
     vignette: 0.5,
     rainOpacity: 0,
   },
+} satisfies Partial<Record<SceneLighting, StreetScenePalette>>;
+
+/** Lakeside landscape, used by the landscape and golden-hour presets. */
+const LANDSCAPE_DAYLIGHT: LandscapeScenePalette = {
+  visual: 'landscape',
+  skyTop: '#6fa8dc',
+  skyBottom: '#d6e8f5',
+  sun: '#fff4cf',
+  sunGlow: 'rgba(255, 240, 190, 0.85)',
+  cloud: '#f2f7fb',
+  cloudOpacity: 0.55,
+  starOpacity: 0,
+  lampGlow: 'rgba(255, 236, 180, 0.55)',
+  mountainFar: '#6d8296',
+  mountainNear: '#4d6578',
+  mountainSnow: '#e8eef3',
+  hillFar: '#4f7a58',
+  hillNear: '#3f6549',
+  water: '#3f7c96',
+  waterGlint: '#cfeaf2',
+  meadow: '#5c8f4a',
+  meadowDark: '#3f6b36',
+  foliage: '#3f7448',
+  foliageDark: '#2e5636',
+  bloomA: '#f2c14e',
+  bloomB: '#e86f8a',
+  bloomC: '#8f7bd9',
+  cabin: '#b98156',
+  cabinRoof: '#6b4a38',
+  trunk: '#5a4330',
+  grade: 'linear-gradient(180deg, rgba(255, 240, 200, 0.14), transparent 60%)',
+  gradeOpacity: 1,
+  vignette: 0.16,
+  rainOpacity: 0,
 };
+
+const LANDSCAPE_GOLDEN: LandscapeScenePalette = {
+  visual: 'landscape',
+  skyTop: '#f2a35c',
+  skyBottom: '#fbe3b8',
+  sun: '#fff3c4',
+  sunGlow: 'rgba(255, 190, 110, 0.95)',
+  cloud: '#ffd9b0',
+  cloudOpacity: 0.45,
+  starOpacity: 0,
+  lampGlow: 'rgba(255, 196, 120, 0.6)',
+  mountainFar: '#6b4f52',
+  mountainNear: '#4a353c',
+  mountainSnow: '#ffd9b0',
+  hillFar: '#6f6338',
+  hillNear: '#4f4a2c',
+  water: '#b07a4f',
+  waterGlint: '#ffe2b0',
+  meadow: '#7c7a3f',
+  meadowDark: '#5c5a2e',
+  foliage: '#6b6a35',
+  foliageDark: '#4c4a26',
+  bloomA: '#f2a05c',
+  bloomB: '#d96b5d',
+  bloomC: '#b07ad9',
+  cabin: '#8a5a3a',
+  cabinRoof: '#4a3530',
+  trunk: '#4a3528',
+  grade:
+    'linear-gradient(180deg, rgba(255, 160, 70, 0.28), rgba(255, 200, 140, 0.08) 55%, transparent)',
+  gradeOpacity: 1,
+  vignette: 0.24,
+  rainOpacity: 0,
+};
+
+export const LANDSCAPE_PALETTES: Partial<Record<SceneLighting, LandscapeScenePalette>> = {
+  daylight: LANDSCAPE_DAYLIGHT,
+  golden: LANDSCAPE_GOLDEN,
+};
+
+/** Interior and portrait share one room with different light. */
+const INTERIOR_TUNGSTEN: InteriorScenePalette = {
+  visual: 'interior',
+  skyTop: '#1b2740',
+  skyBottom: '#3a4a66',
+  sun: '#ffd9a0',
+  sunGlow: 'rgba(255, 170, 90, 0.55)',
+  cloud: '#5a3a2a',
+  cloudOpacity: 0,
+  starOpacity: 0,
+  lampGlow: 'rgba(255, 180, 100, 0.55)',
+  wallTop: '#6b4a38',
+  wallBottom: '#3a2a22',
+  floor: '#4a3328',
+  skirting: '#2a1d18',
+  windowLight: 'rgba(255, 190, 110, 0.5)',
+  windowViewTop: '#1b2740',
+  windowViewBottom: '#3a4a66',
+  curtain: '#8a5a3a',
+  furniture: '#7a4f35',
+  furnitureDark: '#4a2f22',
+  plant: '#4f7a4a',
+  plantDark: '#355436',
+  frame: '#8a6a4a',
+  accent: '#e8a15c',
+  subject: '#e89a5c',
+  subjectDark: '#241a18',
+  grade: 'linear-gradient(180deg, rgba(255, 170, 90, 0.24), rgba(120, 60, 20, 0.14))',
+  gradeOpacity: 1,
+  vignette: 0.38,
+  rainOpacity: 0,
+};
+
+const INTERIOR_SOFT: InteriorScenePalette = {
+  visual: 'interior',
+  skyTop: '#a9bdd4',
+  skyBottom: '#e7eef6',
+  sun: '#fff4e0',
+  sunGlow: 'rgba(255, 220, 190, 0.6)',
+  cloud: '#f4f7fb',
+  cloudOpacity: 0,
+  starOpacity: 0,
+  lampGlow: 'rgba(255, 230, 190, 0.35)',
+  wallTop: '#e7eef6',
+  wallBottom: '#c9d5e2',
+  floor: '#b9a891',
+  skirting: '#9a8a75',
+  windowLight: 'rgba(255, 244, 224, 0.65)',
+  windowViewTop: '#a9bdd4',
+  windowViewBottom: '#e7eef6',
+  curtain: '#f4f7fb',
+  furniture: '#c9a77e',
+  furnitureDark: '#8a6a4a',
+  plant: '#5a8f66',
+  plantDark: '#467350',
+  frame: '#b08a5a',
+  accent: '#e8a15c',
+  subject: '#e8a15c',
+  subjectDark: '#333c49',
+  grade: 'linear-gradient(180deg, rgba(255, 225, 210, 0.2), transparent 60%)',
+  gradeOpacity: 1,
+  vignette: 0.16,
+  rainOpacity: 0,
+};
+
+export const INTERIOR_PALETTES: Partial<Record<SceneLighting, InteriorScenePalette>> = {
+  tungsten: INTERIOR_TUNGSTEN,
+  soft: INTERIOR_SOFT,
+};
+
+/** Concert stage, used by the concert preset. */
+const STAGE: StageScenePalette = {
+  visual: 'stage',
+  skyTop: '#08040f',
+  skyBottom: '#1b0b2e',
+  sun: '#ff7ad9',
+  sunGlow: 'rgba(255, 90, 200, 0.6)',
+  cloud: '#2a1040',
+  cloudOpacity: 0,
+  starOpacity: 0.2,
+  lampGlow: 'rgba(120, 200, 255, 0.6)',
+  backdropTop: '#08040f',
+  backdropBottom: '#1b0b2e',
+  stageFloor: '#120c1e',
+  stageGlint: '#3a2a55',
+  truss: '#241a3a',
+  speaker: '#1a1228',
+  speakerDark: '#0e0819',
+  spotA: 'rgba(255, 90, 200, 0.5)',
+  spotB: 'rgba(60, 190, 255, 0.5)',
+  haze: 'rgba(120, 80, 200, 0.18)',
+  crowd: '#140d20',
+  crowdDark: '#0b0714',
+  led: '#ff5fa2',
+  subject: '#c04dff',
+  subjectDark: '#150e24',
+  grade:
+    'linear-gradient(120deg, rgba(255, 60, 180, 0.3), transparent 40%, rgba(40, 200, 255, 0.24))',
+  gradeOpacity: 1,
+  vignette: 0.5,
+  rainOpacity: 0,
+};
+
+export const STAGE_PALETTES: Partial<Record<SceneLighting, StageScenePalette>> = {
+  stage: STAGE,
+};
+
+/** Palette map per visual. Only the lightings each composition needs are defined. */
+export const SCENE_PALETTES: Record<SceneVisual, Partial<Record<SceneLighting, ScenePalette>>> = {
+  street: STREET_PALETTES,
+  landscape: LANDSCAPE_PALETTES,
+  interior: INTERIOR_PALETTES,
+  stage: STAGE_PALETTES,
+};
+
+/** Resolves the palette for a scene, with a sensible fallback per visual. */
+export function getScenePalette(scene: SceneProfile): ScenePalette {
+  switch (scene.visual) {
+    case 'street':
+      return STREET_PALETTES[scene.lighting] ?? STREET_PALETTES.daylight;
+    case 'landscape':
+      return LANDSCAPE_PALETTES[scene.lighting] ?? LANDSCAPE_DAYLIGHT;
+    case 'interior':
+      return INTERIOR_PALETTES[scene.lighting] ?? INTERIOR_SOFT;
+    case 'stage':
+      return STAGE_PALETTES[scene.lighting] ?? STAGE;
+  }
+}
+
+/** Normalises any visual palette into the tiny thumbnail colour slots. */
+export function toSceneThumb(palette: ScenePalette): SceneThumb {
+  switch (palette.visual) {
+    case 'street':
+      return {
+        visual: 'street',
+        skyTop: palette.skyTop,
+        skyBottom: palette.skyBottom,
+        sun: palette.sun,
+        far: palette.farBuilding,
+        mid: palette.midBuilding,
+        ground: palette.roadTop,
+        groundDark: palette.roadBottom,
+        accent: palette.lane,
+      };
+    case 'landscape':
+      return {
+        visual: 'landscape',
+        skyTop: palette.skyTop,
+        skyBottom: palette.skyBottom,
+        sun: palette.sun,
+        far: palette.mountainFar,
+        mid: palette.hillNear,
+        ground: palette.meadow,
+        groundDark: palette.meadowDark,
+        accent: palette.water,
+      };
+    case 'interior':
+      return {
+        visual: 'interior',
+        skyTop: palette.skyTop,
+        skyBottom: palette.skyBottom,
+        sun: palette.sun,
+        far: palette.wallTop,
+        mid: palette.windowViewTop,
+        ground: palette.floor,
+        groundDark: palette.skirting,
+        accent: palette.windowLight,
+      };
+    case 'stage':
+      return {
+        visual: 'stage',
+        skyTop: palette.skyTop,
+        skyBottom: palette.skyBottom,
+        sun: palette.sun,
+        far: palette.backdropTop,
+        mid: palette.backdropBottom,
+        ground: palette.stageFloor,
+        groundDark: palette.crowdDark,
+        accent: palette.led,
+      };
+  }
+}

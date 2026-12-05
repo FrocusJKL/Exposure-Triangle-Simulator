@@ -1,6 +1,6 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { SCENE_PALETTES } from '@core/constants/scene-palettes';
+import { STREET_PALETTES } from '@core/constants/scene-palettes';
 import { ExposureStore } from '@core/services/exposure.store';
 import { SceneViewportComponent } from './scene-viewport.component';
 
@@ -24,8 +24,28 @@ describe('SceneViewportComponent', () => {
 
     expect(svg.getAttribute('role')).toBe('img');
     expect(svg.getAttribute('aria-label')).toContain('Portrait');
-    expect(svg.getAttribute('aria-label')).toContain('Illustrated street scene');
+    expect(svg.getAttribute('aria-label')).toContain('interior');
+    expect(fixture.nativeElement.querySelector('.scene__interior')).not.toBeNull();
     expect(fixture.nativeElement.querySelectorAll('feGaussianBlur').length).toBe(4);
+  });
+
+  it('switches the illustration with the preset', () => {
+    const query = (selector: string) => fixture.nativeElement.querySelector(selector);
+
+    store.applyPreset('landscape');
+    fixture.detectChanges();
+    expect(query('.scene__landscape')).not.toBeNull();
+    expect(query('.scene__interior')).toBeNull();
+
+    store.applyPreset('concert');
+    fixture.detectChanges();
+    expect(query('.scene__stage')).not.toBeNull();
+    expect(query('.scene__landscape')).toBeNull();
+
+    store.applyPreset('night');
+    fixture.detectChanges();
+    expect(query('.scene__street')).not.toBeNull();
+    expect(query('.scene__stage')).toBeNull();
   });
 
   it('re-lights the sky when the preset changes', () => {
@@ -37,7 +57,7 @@ describe('SceneViewportComponent', () => {
     fixture.detectChanges();
 
     expect(skyStop()).not.toBe(daylight);
-    expect(skyStop()).toBe(SCENE_PALETTES.neon.skyTop);
+    expect(skyStop()).toBe(STREET_PALETTES.neon.skyTop);
   });
 
   it('adds sensor grain as ISO rises', () => {

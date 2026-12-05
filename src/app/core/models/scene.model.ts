@@ -8,6 +8,9 @@ export type PresetId =
 export type SceneLighting =
   'daylight' | 'overcast' | 'golden' | 'tungsten' | 'neon' | 'stage' | 'rain' | 'soft';
 
+/** Layered illustration used by the scene viewport. */
+export type SceneVisual = 'street' | 'landscape' | 'interior' | 'stage';
+
 /**
  * Physical description of a scene. Distances are expressed in metres and are
  * used by the depth-of-field model; they are not pixel values.
@@ -15,6 +18,8 @@ export type SceneLighting =
 export interface SceneProfile {
   readonly id: PresetId;
   readonly nameKey: TranslationKey;
+  /** Illustration that renders this scene. */
+  readonly visual: SceneVisual;
   /** Scene luminance expressed as EV at ISO 100. */
   readonly ev100: number;
   readonly focalLengthMm: number;

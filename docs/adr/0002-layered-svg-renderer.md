@@ -21,6 +21,10 @@ foreground) gets its own Gaussian blur derived from the circle-of-confusion mode
 applied as a tone-mapped brightness plus clipping overlays. Noise is a single cached SVG turbulence
 tile whose opacity follows the ISO model.
 
+Four compositions — street, lakeside landscape, interior portrait and concert stage — are selected
+by `SceneProfile.visual` and re-lit through a per-visual palette map. Presets remain the only
+scenario selector: there is no separate scene picker.
+
 The renderer is isolated inside `SceneViewportComponent`, so a WebGL implementation can replace it
 without touching the store or the control deck.
 

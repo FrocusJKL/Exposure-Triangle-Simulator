@@ -56,8 +56,8 @@ compact header, the footer is hidden and the rails scroll internally.
 
 ```
 SimulatorPage
-├─ PresetPicker       eight thumbnail frames in a single row above the scene
-├─ SceneViewport      layered SVG street scene driven by ExposureAnalysis
+├─ PresetPicker       eight thumbnail frames, each previewing its own visual
+├─ SceneViewport      four layered SVG scenes driven by ExposureAnalysis
 ├─ rail--controls
 │  └─ ControlDeck     three StopControl sliders + reset, stretched to the rail height
 └─ rail--learn
@@ -120,11 +120,21 @@ pushed outside `[0, 1]` piles up on the corresponding edge, which is how clippin
 
 ## 5. Rendering strategy
 
-The scene is a **layered SVG illustration**: sky and stars, far skyline, midground buildings and
-street furniture, road and crosswalk, moving cars and pedestrian, and out-of-focus foreground
-bokeh. One master street scene is re-lit per preset through `SCENE_PALETTES`, a pure presentation
-map keyed by `SceneLighting`. Palettes never own physics: distances, EV and motion live in the scene
-profile.
+The scene is a set of **four layered SVG illustrations**, selected by `SceneProfile.visual`:
+
+| Visual      | Presets                | Composition                                                        |
+| ----------- | ---------------------- | ------------------------------------------------------------------ |
+| `street`    | night, sport, rain     | Skyline, street furniture, road, crosswalk, cars and pedestrian    |
+| `landscape` | landscape, golden hour | Mountains, lake, cabin, tree, pier and out-of-focus meadow flowers |
+| `interior`  | portrait, interior     | Window, curtains, furniture, plant, ceiling fan and seated subject |
+| `stage`     | concert                | Truss, LED wall, spotlights, speakers, performer and crowd         |
+
+All four share the sky, exposure filter, depth-of-field filters, motion filter, grade, vignette,
+grain and clipping veils. `SCENE_PALETTES` is a pure presentation map nested by visual and then by
+`SceneLighting`; `getScenePalette(scene)` resolves the right palette with a per-visual fallback.
+Palettes never own physics: distances, EV and motion live in the scene profile. Preset thumbnails
+reuse the same palette through `toSceneThumb`, so each button previews its actual scene instead of a
+generic silhouette.
 
 The renderer consumes only `ExposureAnalysis`:
 
@@ -181,10 +191,10 @@ Why SVG first:
 - Pure utilities: EV, DOF, motion, noise, histogram, stop navigation, hint selection.
 - Store: preset balance, one-stop behaviour, custom state, boundaries.
 - Component tests: exposure meter, control deck, stop control, preset picker, histogram panel and
-  scene viewport (palette changes, grain, exposure veil, depth-of-field filters).
-- Scene data tests: every lighting mood has a complete palette and every scene has a midground
-  between the subject and the skyline.
-- 66 specs in total, run with Karma/Jasmine and ChromeHeadless for CI (`npm run test:ci`).
+  scene viewport (visual switching, palette changes, grain, exposure veil, depth-of-field filters).
+- Scene data tests: every scene resolves a complete palette with every colour key for its visual,
+  and every scene has a midground between the subject and the skyline.
+- 68 specs in total, run with Karma/Jasmine and ChromeHeadless for CI (`npm run test:ci`).
 
 ## 10. Extension points
 

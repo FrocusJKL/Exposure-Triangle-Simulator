@@ -17,7 +17,8 @@ feedback. Every new screen, component and state must use the semantic tokens des
 5. **Components consume semantic tokens.** A component must not hard-code a brand hex. The only
    exceptions are the scene illustration and the translucent black/white overlays used inside it.
 6. **The scene is content, not chrome.** `SCENE_PALETTES` describes photographic lighting moods
-   (daylight, tungsten, neon, rain…) and is intentionally independent from the UI palette.
+   across the four illustrations (street, landscape, interior, stage) and is intentionally
+   independent from the UI palette.
 
 ## 2. Token layers
 

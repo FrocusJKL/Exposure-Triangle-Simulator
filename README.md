@@ -4,16 +4,17 @@ An interactive photography lab that teaches how **aperture**, **shutter speed** 
 photograph. Every control feeds a small physical model: exposure, depth of field, motion blur and
 sensor noise are derived values, never hard-coded UI states.
 
-> **Status:** the interactive workspace is live: a full-height three-column lab with a layered SVG
-> street scene, exposure meter, stop-by-stop controls, presets, live histogram, EXIF panel and
-> teaching hints. Animations, learning challenges and the final audit are the next milestones.
+> **Status:** the interactive workspace is live: a full-height three-column lab with four illustrated
+> scenarios tied to the presets, exposure meter, stop-by-stop controls, live histogram, EXIF panel
+> and teaching hints. Animations, learning challenges and the final audit are the next milestones.
 
 ## Highlights
 
 - **Real photographic model.** EV100, exposure error, circle of confusion and motion trail are
   computed from first principles in pure TypeScript functions.
-- **Living frame.** One illustrated street scene is re-lit per preset; depth-of-field blur, motion
-  trail, exposure clipping, vignette and ISO grain all react to the current settings.
+- **Living frame.** Four illustrated scenarios — street, lakeside landscape, interior portrait and
+  concert stage — are re-lit per preset. Depth-of-field blur, motion trail, exposure clipping,
+  vignette and ISO grain all react to the current settings.
 - **Signals-first Angular 20.** Standalone components, zoneless change detection, `OnPush`
   everywhere and a single signal store.
 - **Bilingual UI.** English and Spanish dictionaries with compile-time key coverage.
@@ -97,8 +98,8 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the full design, the ADRs
 
 The domain layer is covered by unit tests that run without a browser: EV maths, Sunny 16
 validation, depth of field, motion blur, ISO noise, histogram clipping, stop navigation and the
-store's derived state. Phase 3 adds component specs for the scene viewport, palette completeness and
-midground blur, alongside the existing panel specs — 66 tests in total.
+store's derived state. Phase 3 adds component specs for visual switching, palette completeness and
+midground blur, alongside the existing panel specs — 68 tests in total.
 
 ## License
 

@@ -30,8 +30,14 @@ export const EN = {
     'Adjust aperture, shutter speed and ISO, then watch light, depth and motion respond in real time.',
   'scene.label': 'Scene',
   'scene.badge': 'Simulated',
-  'scene.alt':
-    'Illustrated street scene that reacts to the current exposure, depth of field, motion and ISO noise.',
+  'scene.alt.street':
+    'Illustrated street scene with a pedestrian, cars and city lights that reacts to exposure, depth of field, motion and ISO noise.',
+  'scene.alt.landscape':
+    'Illustrated lakeside landscape with mountains, a tree, a pier and foreground flowers that reacts to exposure, depth of field and ISO noise.',
+  'scene.alt.interior':
+    'Illustrated interior with a seated person, a window and furniture that reacts to exposure, depth of field and ISO noise.',
+  'scene.alt.stage':
+    'Illustrated concert stage with a performer, spotlights and a crowd that reacts to exposure, motion and ISO noise.',
   'meter.title': 'Exposure meter',
   'meter.subtitle': 'Scene light measured against your settings.',
   'meter.scene': 'Scene EV',
@@ -182,8 +188,14 @@ export const ES: Record<TranslationKey, string> = {
     'Ajusta apertura, velocidad de obturación e ISO y observa cómo responden la luz, la profundidad y el movimiento en tiempo real.',
   'scene.label': 'Escena',
   'scene.badge': 'Simulado',
-  'scene.alt':
-    'Escena urbana ilustrada que reacciona a la exposición, la profundidad de campo, el movimiento y el ruido ISO actuales.',
+  'scene.alt.street':
+    'Escena urbana ilustrada con un peatón, coches y luces de ciudad que reacciona a la exposición, la profundidad de campo, el movimiento y el ruido ISO.',
+  'scene.alt.landscape':
+    'Paisaje ilustrado junto al lago con montañas, un árbol, un embarcadero y flores en primer plano que reacciona a la exposición, la profundidad de campo y el ruido ISO.',
+  'scene.alt.interior':
+    'Interior ilustrado con una persona sentada, una ventana y mobiliario que reacciona a la exposición, la profundidad de campo y el ruido ISO.',
+  'scene.alt.stage':
+    'Escenario de concierto ilustrado con un artista, focos y público que reacciona a la exposición, el movimiento y el ruido ISO.',
   'meter.title': 'Exposímetro',
   'meter.subtitle': 'La luz de la escena medida contra tus ajustes.',
   'meter.scene': 'EV de escena',

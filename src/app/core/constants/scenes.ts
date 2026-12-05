@@ -12,6 +12,7 @@ export const SCENES: Record<PresetId, SceneProfile> = {
   interior: {
     id: 'interior',
     nameKey: 'preset.interior.name',
+    visual: 'interior',
     ev100: 6,
     focalLengthMm: 35,
     subjectDistanceM: 2.2,
@@ -26,6 +27,7 @@ export const SCENES: Record<PresetId, SceneProfile> = {
   'golden-hour': {
     id: 'golden-hour',
     nameKey: 'preset.golden-hour.name',
+    visual: 'landscape',
     ev100: 12,
     focalLengthMm: 50,
     subjectDistanceM: 3.5,
@@ -40,6 +42,7 @@ export const SCENES: Record<PresetId, SceneProfile> = {
   night: {
     id: 'night',
     nameKey: 'preset.night.name',
+    visual: 'street',
     ev100: 2,
     focalLengthMm: 35,
     subjectDistanceM: 3,
@@ -54,6 +57,7 @@ export const SCENES: Record<PresetId, SceneProfile> = {
   portrait: {
     id: 'portrait',
     nameKey: 'preset.portrait.name',
+    visual: 'interior',
     ev100: 9,
     focalLengthMm: 85,
     subjectDistanceM: 2.5,
@@ -68,6 +72,7 @@ export const SCENES: Record<PresetId, SceneProfile> = {
   landscape: {
     id: 'landscape',
     nameKey: 'preset.landscape.name',
+    visual: 'landscape',
     ev100: 13,
     focalLengthMm: 24,
     subjectDistanceM: 12,
@@ -82,6 +87,7 @@ export const SCENES: Record<PresetId, SceneProfile> = {
   sport: {
     id: 'sport',
     nameKey: 'preset.sport.name',
+    visual: 'street',
     ev100: 13,
     focalLengthMm: 200,
     subjectDistanceM: 14,
@@ -96,6 +102,7 @@ export const SCENES: Record<PresetId, SceneProfile> = {
   rain: {
     id: 'rain',
     nameKey: 'preset.rain.name',
+    visual: 'street',
     ev100: 9,
     focalLengthMm: 35,
     subjectDistanceM: 3,
@@ -110,6 +117,7 @@ export const SCENES: Record<PresetId, SceneProfile> = {
   concert: {
     id: 'concert',
     nameKey: 'preset.concert.name',
+    visual: 'stage',
     ev100: 6,
     focalLengthMm: 35,
     subjectDistanceM: 3,

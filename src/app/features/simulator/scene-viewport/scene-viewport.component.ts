@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { SCENE_PALETTES } from '@core/constants/scene-palettes';
+import { getScenePalette } from '@core/constants/scene-palettes';
+import { TranslationKey } from '@core/i18n/translations';
+import { SceneVisual } from '@core/models/scene.model';
 import { ExposureStore } from '@core/services/exposure.store';
 import { I18nService } from '@core/services/i18n.service';
 import { formatStops } from '@core/utils/ev.utils';
@@ -50,6 +52,14 @@ const CROSSWALK: readonly string[] = Array.from({ length: 9 }, (_, index) => {
   ].join(' ');
 });
 
+/** Accessible description per illustration. */
+const SCENE_ALT_KEYS: Record<SceneVisual, TranslationKey> = {
+  street: 'scene.alt.street',
+  landscape: 'scene.alt.landscape',
+  interior: 'scene.alt.interior',
+  stage: 'scene.alt.stage',
+};
+
 @Component({
   selector: 'app-scene-viewport',
   imports: [TranslatePipe],
@@ -64,11 +74,27 @@ export class SceneViewportComponent {
   protected readonly scene = this.store.scene;
   protected readonly analysis = this.store.analysis;
   protected readonly isCustom = computed(() => this.store.activePreset() === null);
-  protected readonly palette = computed(() => SCENE_PALETTES[this.store.scene().lighting]);
+  protected readonly palette = computed(() => getScenePalette(this.store.scene()));
+  protected readonly streetPalette = computed(() => {
+    const palette = this.palette();
+    return palette.visual === 'street' ? palette : null;
+  });
+  protected readonly landscapePalette = computed(() => {
+    const palette = this.palette();
+    return palette.visual === 'landscape' ? palette : null;
+  });
+  protected readonly interiorPalette = computed(() => {
+    const palette = this.palette();
+    return palette.visual === 'interior' ? palette : null;
+  });
+  protected readonly stagePalette = computed(() => {
+    const palette = this.palette();
+    return palette.visual === 'stage' ? palette : null;
+  });
   protected readonly sceneName = computed(() => this.i18n.translate(this.store.scene().nameKey));
 
   protected readonly ariaLabel = computed(
-    () => `${this.sceneName()}. ${this.i18n.translate('scene.alt')}`,
+    () => `${this.sceneName()}. ${this.i18n.translate(SCENE_ALT_KEYS[this.scene().visual])}`,
   );
 
   protected readonly exifLine = computed(() => {

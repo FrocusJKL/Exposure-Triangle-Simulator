@@ -57,7 +57,7 @@ compact header, the footer is hidden and the rails scroll internally.
 ```
 SimulatorPage
 ├─ PresetPicker       eight thumbnail frames, each previewing its own visual
-├─ SceneViewport      four layered SVG scenes driven by ExposureAnalysis
+├─ SceneViewport      four layered SVG scenes, 100–400% viewBox zoom viewer
 ├─ rail--controls
 │  └─ ControlDeck     three StopControl sliders with per-control locks + reset
 └─ rail--learn
@@ -151,9 +151,15 @@ The renderer consumes only `ExposureAnalysis`:
 - `feComponentTransfer` applies the brightness slope and a `feColorMatrix` adjusts saturation.
 - White/black veils communicate clipping beyond the ±3 EV meter, a vignette frames the shot and a
   rain tile overlays the overcast scenes.
-- Grain uses two cached SVG turbulence tiles — a 160 px luminance tile and a 160 px chroma tile —
+- Grain uses two cached SVG turbulence tiles — a 140 px luminance tile and a 160 px chroma tile —
   composited at opacities derived from the ISO noise model. High ISOs gain both luminance and colour
   speckles; the textures never re-render, only their opacity changes.
+
+The viewer zooms by rewriting the SVG `viewBox`, never by scaling a raster. A `ResizeObserver` keeps
+the neutral crop aligned with the viewport aspect ratio, so 100% reproduces the previous `slice`
+framing and every level stays crisp. The grain, grade, vignette and exposure veils stay in screen
+space because they model the sensor and lens rather than the illustration; applying a preset returns
+the viewer to 100%.
 
 Why SVG first:
 
@@ -201,11 +207,11 @@ Why SVG first:
 - Pure utilities: EV, DOF, motion, noise, histogram, stop navigation, hint selection.
 - Store: preset balance, one-stop behaviour, custom state, boundaries.
 - Component tests: exposure meter, control deck, stop control, preset picker, histogram panel and
-  scene viewport (visual switching, palette changes, parameter locks, grain, exposure veil,
-  depth-of-field filters).
+  scene viewport (visual switching, palette changes, parameter locks, viewBox zoom and panning,
+  grain, exposure veil, depth-of-field filters).
 - Scene data tests: every scene resolves a complete palette with every colour key for its visual,
   and every scene has a midground between the subject and the skyline.
-- 74 specs in total, run with Karma/Jasmine and ChromeHeadless for CI (`npm run test:ci`).
+- 79 specs in total, run with Karma/Jasmine and ChromeHeadless for CI (`npm run test:ci`).
 
 ## 10. Extension points
 

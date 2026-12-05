@@ -1,10 +1,19 @@
-<div class="scene">
+<div class="scene" #sceneFrame [class.is-zoomed]="isZoomed()">
   <svg
     class="scene__svg"
-    viewBox="0 0 1600 900"
+    [class.is-dragging]="isDragging()"
+    [attr.viewBox]="viewBox()"
     preserveAspectRatio="xMidYMid slice"
     role="img"
+    tabindex="0"
+    aria-describedby="scene-zoom-hint"
     [attr.aria-label]="ariaLabel()"
+    (wheel)="onWheel($event)"
+    (keydown)="onKeydown($event)"
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerUp($event)"
+    (pointercancel)="onPointerUp($event)"
   >
     <defs>
       <linearGradient id="scene-sky" x1="0" y1="0" x2="0" y2="1">
@@ -1224,5 +1233,48 @@
         <strong>{{ exposureLabel() }}</strong>
       </span>
     </div>
+  </div>
+
+  <p class="sr-only" id="scene-zoom-hint">
+    {{ 'scene.zoom.hint' | translate: i18n.locale() }}
+  </p>
+
+  <div
+    class="scene__zoom"
+    role="group"
+    [attr.aria-label]="'scene.zoom.group' | translate: i18n.locale()"
+    [attr.title]="'scene.zoom.hint' | translate: i18n.locale()"
+  >
+    <button
+      type="button"
+      class="scene__zoom-button"
+      [disabled]="!canZoomOut()"
+      [attr.aria-label]="'scene.zoom.out' | translate: i18n.locale()"
+      (click)="zoomOut()"
+    >
+      <span aria-hidden="true">−</span>
+    </button>
+
+    <span class="scene__zoom-value" aria-live="polite">{{ zoomPercent() }}</span>
+
+    <button
+      type="button"
+      class="scene__zoom-button"
+      [disabled]="!canZoomIn()"
+      [attr.aria-label]="'scene.zoom.in' | translate: i18n.locale()"
+      (click)="zoomIn()"
+    >
+      <span aria-hidden="true">+</span>
+    </button>
+
+    <button
+      type="button"
+      class="scene__zoom-button scene__zoom-button--reset"
+      [disabled]="!isZoomed()"
+      [attr.aria-label]="'scene.zoom.reset' | translate: i18n.locale()"
+      (click)="resetZoom()"
+    >
+      <app-icon name="reset" [size]="13" />
+    </button>
   </div>
 </div>

@@ -15,6 +15,8 @@ sensor noise are derived values, never hard-coded UI states.
 - **Living frame.** Four illustrated scenarios — street, lakeside landscape, interior portrait and
   concert stage — are re-lit per preset. Depth-of-field blur, motion trail, exposure clipping,
   vignette and dual luminance/chroma grain all react to the current settings.
+- **Zoomable scene viewer.** Inspect any illustration from 100% to 400% with the on-frame controls,
+  Ctrl + scroll or a trackpad pinch, and drag to pan. Applying a preset returns to the full frame.
 - **Parameter lock.** Freeze aperture, shutter speed or ISO from its padlock and balance the exposure
   triangle with the other two controls.
 - **Signals-first Angular 20.** Standalone components, zoneless change detection, `OnPush`
@@ -101,7 +103,8 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the full design, the ADRs
 The domain layer is covered by unit tests that run without a browser: EV maths, Sunny 16
 validation, depth of field, motion blur, ISO noise, histogram clipping, stop navigation and the
 store's derived state. Phase 3 adds component specs for visual switching, palette completeness,
-parameter locks and midground blur, alongside the existing panel specs — 74 tests in total.
+parameter locks, viewBox zoom and midground blur, alongside the existing panel specs — 79 tests in
+total.
 
 ## License
 

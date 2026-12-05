@@ -116,4 +116,159 @@ describe('SceneViewportComponent', () => {
     expect(wideOpen).toBeGreaterThan(0);
     expect(farBlur()).toBeLessThan(wideOpen);
   });
+
+  it('starts at 100% and zooms the SVG viewBox with the viewer controls', () => {
+    const svg = () => fixture.nativeElement.querySelector('.scene__svg') as SVGSVGElement;
+    const buttons = () =>
+      fixture.nativeElement.querySelectorAll(
+        '.scene__zoom-button',
+      ) as NodeListOf<HTMLButtonElement>;
+    const percent = () =>
+      (
+        fixture.nativeElement.querySelector('.scene__zoom-value') as HTMLElement
+      ).textContent?.trim();
+
+    expect(percent()).toBe('100%');
+    expect(svg().getAttribute('viewBox')).toBe('0 0 1600 900');
+    expect(buttons()[0].disabled).toBeTrue();
+    expect(buttons()[2].disabled).toBeTrue();
+
+    buttons()[1].click();
+    fixture.detectChanges();
+
+    const [, y, width, height] = (svg().getAttribute('viewBox') ?? '').split(' ').map(Number);
+    expect(percent()).toBe('150%');
+    expect(width).toBeCloseTo(1066.67, 1);
+    expect(height).toBeCloseTo(600, 1);
+    expect(y).toBeCloseTo(150, 1);
+    expect(buttons()[2].disabled).toBeFalse();
+
+    buttons()[2].click();
+    fixture.detectChanges();
+
+    expect(percent()).toBe('100%');
+    expect(svg().getAttribute('viewBox')).toBe('0 0 1600 900');
+  });
+
+  it('resets the viewer when a preset is applied', () => {
+    const svg = () => fixture.nativeElement.querySelector('.scene__svg') as SVGSVGElement;
+    const buttons = () =>
+      fixture.nativeElement.querySelectorAll(
+        '.scene__zoom-button',
+      ) as NodeListOf<HTMLButtonElement>;
+    const percent = () =>
+      (
+        fixture.nativeElement.querySelector('.scene__zoom-value') as HTMLElement
+      ).textContent?.trim();
+
+    buttons()[1].click();
+    fixture.detectChanges();
+    expect(percent()).toBe('150%');
+
+    store.applyPreset('night');
+    fixture.detectChanges();
+
+    expect(percent()).toBe('100%');
+    expect(svg().getAttribute('viewBox')).toBe('0 0 1600 900');
+  });
+
+  it('zooms with Ctrl + wheel but leaves plain scrolling alone at 100%', () => {
+    const svg = fixture.nativeElement.querySelector('.scene__svg') as SVGSVGElement;
+    const percent = () =>
+      (
+        fixture.nativeElement.querySelector('.scene__zoom-value') as HTMLElement
+      ).textContent?.trim();
+
+    const scroll = new WheelEvent('wheel', { deltaY: -120, bubbles: true, cancelable: true });
+    svg.dispatchEvent(scroll);
+    fixture.detectChanges();
+
+    expect(scroll.defaultPrevented).toBeFalse();
+    expect(percent()).toBe('100%');
+
+    const pinch = new WheelEvent('wheel', {
+      deltaY: -120,
+      ctrlKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+    svg.dispatchEvent(pinch);
+    fixture.detectChanges();
+
+    expect(pinch.defaultPrevented).toBeTrue();
+    expect(percent()).not.toBe('100%');
+  });
+
+  it('pans the zoomed artwork by dragging', () => {
+    const svg = () => fixture.nativeElement.querySelector('.scene__svg') as SVGSVGElement;
+    const buttons = () =>
+      fixture.nativeElement.querySelectorAll(
+        '.scene__zoom-button',
+      ) as NodeListOf<HTMLButtonElement>;
+
+    buttons()[1].click();
+    fixture.detectChanges();
+    const before = svg().getAttribute('viewBox');
+
+    svg().dispatchEvent(
+      new PointerEvent('pointerdown', {
+        pointerId: 1,
+        button: 0,
+        clientX: 400,
+        clientY: 300,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    svg().dispatchEvent(
+      new PointerEvent('pointermove', {
+        pointerId: 1,
+        clientX: 320,
+        clientY: 300,
+        bubbles: true,
+      }),
+    );
+    svg().dispatchEvent(
+      new PointerEvent('pointerup', {
+        pointerId: 1,
+        clientX: 320,
+        clientY: 300,
+        bubbles: true,
+      }),
+    );
+    fixture.detectChanges();
+
+    expect(svg().getAttribute('viewBox')).not.toBe(before);
+  });
+
+  it('pans with the keyboard and zooms with +/- keys', () => {
+    const svg = () => fixture.nativeElement.querySelector('.scene__svg') as SVGSVGElement;
+    const buttons = () =>
+      fixture.nativeElement.querySelectorAll(
+        '.scene__zoom-button',
+      ) as NodeListOf<HTMLButtonElement>;
+    const percent = () =>
+      (
+        fixture.nativeElement.querySelector('.scene__zoom-value') as HTMLElement
+      ).textContent?.trim();
+
+    buttons()[1].click();
+    fixture.detectChanges();
+    const beforePan = svg().getAttribute('viewBox');
+
+    svg().dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }),
+    );
+    fixture.detectChanges();
+
+    expect(svg().getAttribute('viewBox')).not.toBe(beforePan);
+    expect(percent()).toBe('150%');
+
+    svg().dispatchEvent(
+      new KeyboardEvent('keydown', { key: '+', bubbles: true, cancelable: true }),
+    );
+    fixture.detectChanges();
+
+    expect(percent()).toBe('200%');
+  });
 });

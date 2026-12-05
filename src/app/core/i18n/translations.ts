@@ -38,6 +38,12 @@ export const EN = {
     'Illustrated interior with a seated person, a window and furniture that reacts to exposure, depth of field and ISO noise.',
   'scene.alt.stage':
     'Illustrated concert stage with a performer, spotlights and a crowd that reacts to exposure, motion and ISO noise.',
+  'scene.zoom.group': 'Scene zoom',
+  'scene.zoom.in': 'Zoom in',
+  'scene.zoom.out': 'Zoom out',
+  'scene.zoom.reset': 'Reset zoom',
+  'scene.zoom.hint':
+    'Buttons, Ctrl + scroll or trackpad pinch to zoom. Drag or use arrow keys to pan.',
   'meter.title': 'Exposure meter',
   'meter.subtitle': 'Scene light measured against your settings.',
   'meter.scene': 'Scene EV',
@@ -200,6 +206,12 @@ export const ES: Record<TranslationKey, string> = {
     'Interior ilustrado con una persona sentada, una ventana y mobiliario que reacciona a la exposición, la profundidad de campo y el ruido ISO.',
   'scene.alt.stage':
     'Escenario de concierto ilustrado con un artista, focos y público que reacciona a la exposición, el movimiento y el ruido ISO.',
+  'scene.zoom.group': 'Zoom de la escena',
+  'scene.zoom.in': 'Acercar',
+  'scene.zoom.out': 'Alejar',
+  'scene.zoom.reset': 'Restablecer zoom',
+  'scene.zoom.hint':
+    'Botones, Ctrl + rueda o pellizco en el trackpad para ampliar. Arrastra o usa las flechas para mover.',
   'meter.title': 'Exposímetro',
   'meter.subtitle': 'La luz de la escena medida contra tus ajustes.',
   'meter.scene': 'EV de escena',

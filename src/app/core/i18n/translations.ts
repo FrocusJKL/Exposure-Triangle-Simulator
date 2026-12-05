@@ -47,8 +47,12 @@ export const EN = {
 
   'control.eyebrow': 'Camera controls',
   'control.title': 'Exposure controls',
-  'control.subtitle': 'One full stop per step. Every control trades light for a look.',
+  'control.subtitle':
+    'One full stop per step. Lock a parameter to hold it while the other two trade light for a look.',
   'control.reset': 'Reset',
+  'control.lock': 'Lock',
+  'control.unlock': 'Unlock',
+  'control.locked': 'Locked',
   'control.stepDown': 'previous stop',
   'control.stepUp': 'next stop',
   'control.tradeoff.iso': 'Clean ↔ Grainy',
@@ -205,8 +209,12 @@ export const ES: Record<TranslationKey, string> = {
 
   'control.eyebrow': 'Controles de cámara',
   'control.title': 'Controles de exposición',
-  'control.subtitle': 'Un paso completo por salto. Cada control cambia luz por un efecto.',
+  'control.subtitle':
+    'Un paso completo por salto. Bloquea un parámetro para fijarlo mientras los otros dos cambian luz por un efecto.',
   'control.reset': 'Restablecer',
+  'control.lock': 'Bloquear',
+  'control.unlock': 'Desbloquear',
+  'control.locked': 'Bloqueado',
   'control.stepDown': 'paso anterior',
   'control.stepUp': 'paso siguiente',
   'control.tradeoff.iso': 'Limpio ↔ Grano',

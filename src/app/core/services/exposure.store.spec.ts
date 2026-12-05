@@ -67,4 +67,35 @@ describe('ExposureStore', () => {
     expect(store.exif().shutterLabel).toBe('1/250');
     expect(store.hint().key).toBe('hints.welcome');
   });
+
+  it('freezes the locked parameter while the other two stay editable', () => {
+    store.toggleLock('aperture');
+    expect(store.lockedParameter()).toBe('aperture');
+
+    store.setParameter('aperture', 8);
+    store.nudge('aperture', 1);
+    expect(store.settings().aperture).toBe(2);
+
+    store.setParameter('iso', 400);
+    expect(store.settings().iso).toBe(400);
+  });
+
+  it('releases a parameter when its lock is toggled again', () => {
+    store.toggleLock('shutter');
+    store.toggleLock('shutter');
+
+    expect(store.lockedParameter()).toBeNull();
+
+    store.setParameter('shutter', 1 / 500);
+    expect(store.settings().shutter).toBe(1 / 500);
+  });
+
+  it('keeps only one lock and clears it when a preset is applied', () => {
+    store.toggleLock('iso');
+    store.toggleLock('aperture');
+    expect(store.lockedParameter()).toBe('aperture');
+
+    store.applyPreset('night');
+    expect(store.lockedParameter()).toBeNull();
+  });
 });

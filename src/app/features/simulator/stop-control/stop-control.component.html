@@ -1,4 +1,4 @@
-<article class="control" [class]="'control control--' + parameter()">
+<article [class]="'control control--' + parameter() + (locked() ? ' control--locked' : '')">
   <header class="control__head">
     <span class="control__icon" aria-hidden="true">
       <app-icon [name]="icon()" [size]="20" />
@@ -6,7 +6,16 @@
 
     <div class="control__meta">
       <label class="control__label" [for]="controlId()">{{ label() }}</label>
-      <span class="control__tradeoff" [id]="controlId() + '-tradeoff'">{{ tradeoff() }}</span>
+      <span class="control__tradeoff" [id]="controlId() + '-tradeoff'">
+        @if (locked()) {
+          <span class="control__locked">
+            <app-icon name="lock" [size]="11" />
+            {{ lockedLabel() }}
+          </span>
+        } @else {
+          {{ tradeoff() }}
+        }
+      </span>
     </div>
 
     <span class="control__value">{{ valueLabel() }}</span>
@@ -16,7 +25,7 @@
     <button
       type="button"
       class="control__step"
-      [disabled]="!canDecrease()"
+      [disabled]="locked() || !canDecrease()"
       [attr.aria-label]="stepDownLabel()"
       (click)="onStep(-1)"
     >
@@ -32,6 +41,7 @@
         [max]="stops().length - 1"
         step="1"
         [value]="index()"
+        [disabled]="locked()"
         [style.--progress]="progress() + '%'"
         [attr.aria-valuetext]="valueLabel()"
         [attr.aria-describedby]="controlId() + '-tradeoff ' + controlId() + '-effect'"
@@ -47,11 +57,23 @@
     <button
       type="button"
       class="control__step"
-      [disabled]="!canIncrease()"
+      [disabled]="locked() || !canIncrease()"
       [attr.aria-label]="stepUpLabel()"
       (click)="onStep(1)"
     >
       <span aria-hidden="true">+</span>
+    </button>
+
+    <button
+      type="button"
+      class="control__lock"
+      [class.is-active]="locked()"
+      [attr.aria-pressed]="locked()"
+      [attr.aria-label]="lockLabel()"
+      [attr.title]="lockLabel()"
+      (click)="onToggleLock()"
+    >
+      <app-icon name="lock" [size]="14" />
     </button>
   </div>
 

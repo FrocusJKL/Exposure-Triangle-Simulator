@@ -74,6 +74,21 @@ describe('SceneViewportComponent', () => {
     expect(opacity()).toBeGreaterThan(clean);
   });
 
+  it('adds colour grain only at high ISO', () => {
+    const chroma = () =>
+      Number.parseFloat(
+        (fixture.nativeElement.querySelector('.scene__noise--chroma') as HTMLElement).style
+          .opacity || '0',
+      );
+
+    expect(chroma()).toBe(0);
+
+    store.setParameter('iso', 12800);
+    fixture.detectChanges();
+
+    expect(chroma()).toBeGreaterThan(0.2);
+  });
+
   it('veils the frame when the exposure is far off', () => {
     const veil = () => fixture.nativeElement.querySelector('.scene__veil') as HTMLElement;
 

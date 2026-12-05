@@ -34,10 +34,13 @@ export class ExposureStore {
   private readonly _settings = signal<ExposureSettings>(DEFAULT_SETTINGS);
   private readonly _presetId = signal<PresetId>(DEFAULT_PRESET_ID);
   private readonly _lastAdjusted = signal<ExposureParameter | null>(null);
+  private readonly _lockedParameter = signal<ExposureParameter | null>(null);
 
   readonly settings = this._settings.asReadonly();
   readonly presetId = this._presetId.asReadonly();
   readonly lastAdjusted = this._lastAdjusted.asReadonly();
+  /** One control can be frozen to practise balancing with the other two. */
+  readonly lockedParameter = this._lockedParameter.asReadonly();
 
   readonly scene = computed(() => SCENES[this._presetId()]);
   readonly preset = computed(() => PRESET_BY_ID[this._presetId()]);
@@ -132,6 +135,10 @@ export class ExposureStore {
 
   /** Replaces a single control with an exact stop value. */
   setParameter(parameter: ExposureParameter, value: number): void {
+    if (this._lockedParameter() === parameter) {
+      return;
+    }
+
     this._settings.update((current) => {
       switch (parameter) {
         case 'iso':
@@ -166,6 +173,15 @@ export class ExposureStore {
     this._presetId.set(preset.id);
     this._settings.set(preset.settings);
     this._lastAdjusted.set(null);
+    this._lockedParameter.set(null);
+  }
+
+  /**
+   * Freezes one control, or releases it when it is already locked. Only one
+   * parameter can be locked at a time; presets and resets release the lock.
+   */
+  toggleLock(parameter: ExposureParameter): void {
+    this._lockedParameter.update((current) => (current === parameter ? null : parameter));
   }
 
   reset(): void {

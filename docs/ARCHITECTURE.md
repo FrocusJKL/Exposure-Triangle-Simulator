@@ -59,7 +59,7 @@ SimulatorPage
 ├─ PresetPicker       eight thumbnail frames, each previewing its own visual
 ├─ SceneViewport      four layered SVG scenes driven by ExposureAnalysis
 ├─ rail--controls
-│  └─ ControlDeck     three StopControl sliders + reset, stretched to the rail height
+│  └─ ControlDeck     three StopControl sliders with per-control locks + reset
 └─ rail--learn
    ├─ ExposureMeter   role="meter", ±3 EV scale, scene/settings/difference stats
    ├─ TeachingHint    live region, tone-driven icon and copy
@@ -71,7 +71,8 @@ Below `xl` the workspace collapses to two columns (`lg`) and then a single colum
 first. Each panel is presentational: it injects `ExposureStore` and `I18nService`, derives a view
 model with `computed`, and emits intents back to the store. `StopControl` is the only component that
 knows about stop indices; it converts a native range position into the canonical photographic value
-before emitting, so the store stays free of slider concerns.
+before emitting, so the store stays free of slider concerns. It also disables itself when the store
+reports that its parameter is locked.
 
 ## 4. Simulation model
 
@@ -85,6 +86,13 @@ meterStops      = clamp(exposureError, −3, +3)
 
 The scene EV is fixed per preset. The simulator never auto-exposes: compensating with the three
 controls is the lesson.
+
+### Parameter lock
+
+Any one of the three controls can be frozen from its padlock button. A locked parameter rejects
+`setParameter` and `nudge`, while the other two stay editable, so the learner has to compensate with
+the rest of the triangle. This is a teaching constraint rather than a camera auto-exposure mode;
+applying a preset or resetting releases the lock.
 
 `stopsToBrightness` applies a deliberate `0.6` exponent so ±3 EV remains visible without turning
 the frame into pure white or black. The physical 2× per stop is preserved in the EV maths.
@@ -143,8 +151,9 @@ The renderer consumes only `ExposureAnalysis`:
 - `feComponentTransfer` applies the brightness slope and a `feColorMatrix` adjusts saturation.
 - White/black veils communicate clipping beyond the ±3 EV meter, a vignette frames the shot and a
   rain tile overlays the overcast scenes.
-- Grain is a single 140 px SVG turbulence tile used as a repeating background; only its opacity
-  changes with ISO, so the texture is rasterised once by the browser.
+- Grain uses two cached SVG turbulence tiles — a 160 px luminance tile and a 160 px chroma tile —
+  composited at opacities derived from the ISO noise model. High ISOs gain both luminance and colour
+  speckles; the textures never re-render, only their opacity changes.
 
 Why SVG first:
 
@@ -183,7 +192,8 @@ Why SVG first:
 - Route-level lazy loading for everything except the landing simulator.
 - `@defer (on viewport)` for the EXIF panel, which splits into its own lazy chunk; the histogram
   stays eager because it is core feedback.
-- One grain tile reused at every ISO; only its opacity animates. Blur values are discrete stops.
+- Two grain tiles cached at their native size; only their opacity animates. Blur values are discrete
+  stops.
 - Budgets enforced by the Angular builder.
 
 ## 9. Testing
@@ -191,10 +201,11 @@ Why SVG first:
 - Pure utilities: EV, DOF, motion, noise, histogram, stop navigation, hint selection.
 - Store: preset balance, one-stop behaviour, custom state, boundaries.
 - Component tests: exposure meter, control deck, stop control, preset picker, histogram panel and
-  scene viewport (visual switching, palette changes, grain, exposure veil, depth-of-field filters).
+  scene viewport (visual switching, palette changes, parameter locks, grain, exposure veil,
+  depth-of-field filters).
 - Scene data tests: every scene resolves a complete palette with every colour key for its visual,
   and every scene has a midground between the subject and the skyline.
-- 68 specs in total, run with Karma/Jasmine and ChromeHeadless for CI (`npm run test:ci`).
+- 74 specs in total, run with Karma/Jasmine and ChromeHeadless for CI (`npm run test:ci`).
 
 ## 10. Extension points
 

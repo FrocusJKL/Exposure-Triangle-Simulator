@@ -28,6 +28,9 @@ describe('StopControlComponent', () => {
     fixture.componentRef.setInput('effectPercent', 0.3);
     fixture.componentRef.setInput('canDecrease', true);
     fixture.componentRef.setInput('canIncrease', true);
+    fixture.componentRef.setInput('locked', false);
+    fixture.componentRef.setInput('lockedLabel', 'Locked');
+    fixture.componentRef.setInput('lockLabel', 'Lock aperture');
     fixture.componentRef.setInput('stepDownLabel', 'Aperture — previous stop');
     fixture.componentRef.setInput('stepUpLabel', 'Aperture — next stop');
     fixture.detectChanges();
@@ -61,5 +64,34 @@ describe('StopControlComponent', () => {
     buttons[1].click();
 
     expect(steps).toEqual([-1, 1]);
+  });
+
+  it('disables editing and exposes its state while locked', () => {
+    const values: number[] = [];
+    let toggles = 0;
+    component.valueChange.subscribe((value) => values.push(value));
+    component.lockToggle.subscribe(() => (toggles += 1));
+
+    fixture.componentRef.setInput('locked', true);
+    fixture.detectChanges();
+
+    const slider = fixture.nativeElement.querySelector('input[type="range"]') as HTMLInputElement;
+    const buttons = fixture.nativeElement.querySelectorAll('.control__step');
+    const lock = fixture.nativeElement.querySelector('.control__lock') as HTMLButtonElement;
+
+    expect(slider.disabled).toBeTrue();
+    expect((buttons[0] as HTMLButtonElement).disabled).toBeTrue();
+    expect((buttons[1] as HTMLButtonElement).disabled).toBeTrue();
+    expect(lock.getAttribute('aria-pressed')).toBe('true');
+    expect(fixture.nativeElement.querySelector('.control__locked')?.textContent).toContain(
+      'Locked',
+    );
+
+    slider.value = '3';
+    slider.dispatchEvent(new Event('input'));
+    lock.click();
+
+    expect(values).toEqual([]);
+    expect(toggles).toBe(1);
   });
 });

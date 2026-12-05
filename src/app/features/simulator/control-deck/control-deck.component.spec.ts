@@ -38,4 +38,26 @@ describe('ControlDeckComponent', () => {
     expect(store.settings().iso).toBe(200);
     expect(store.activePreset()?.id).toBe('portrait');
   });
+
+  it('locks one control and disables its slider', () => {
+    const locks = fixture.nativeElement.querySelectorAll(
+      '.control__lock',
+    ) as NodeListOf<HTMLButtonElement>;
+    locks[1].click();
+    fixture.detectChanges();
+
+    expect(store.lockedParameter()).toBe('aperture');
+
+    const slider = fixture.nativeElement.querySelector('#control-aperture') as HTMLInputElement;
+    expect(slider.disabled).toBeTrue();
+    expect(fixture.nativeElement.querySelector('.control--locked')?.textContent).toContain(
+      'Locked',
+    );
+
+    locks[1].click();
+    fixture.detectChanges();
+
+    expect(store.lockedParameter()).toBeNull();
+    expect(slider.disabled).toBeFalse();
+  });
 });

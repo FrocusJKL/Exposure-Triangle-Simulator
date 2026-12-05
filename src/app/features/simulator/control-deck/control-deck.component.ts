@@ -28,6 +28,9 @@ interface ControlView extends ControlDefinition {
   readonly effectPercent: number;
   readonly canDecrease: boolean;
   readonly canIncrease: boolean;
+  readonly locked: boolean;
+  readonly lockedLabel: string;
+  readonly lockLabel: string;
   readonly stepDownLabel: string;
   readonly stepUpLabel: string;
 }
@@ -73,6 +76,8 @@ export class ControlDeckComponent {
       const stops = STOPS_BY_PARAMETER[parameter];
       const index = closestStopIndex(stops, settings[parameter]);
       const label = this.i18n.translate(definition.labelKey);
+      const locked = this.store.lockedParameter() === parameter;
+      const lockTarget = parameter === 'iso' ? label : label.toLocaleLowerCase();
 
       return {
         ...definition,
@@ -87,6 +92,9 @@ export class ControlDeckComponent {
         effectPercent: this.effectPercent(parameter, analysis),
         canDecrease: index > 0,
         canIncrease: index < stops.length - 1,
+        locked,
+        lockedLabel: this.i18n.translate('control.locked'),
+        lockLabel: `${this.i18n.translate(locked ? 'control.unlock' : 'control.lock')} ${lockTarget}`,
         stepDownLabel: `${label} — ${this.i18n.translate('control.stepDown')}`,
         stepUpLabel: `${label} — ${this.i18n.translate('control.stepUp')}`,
       };
@@ -99,6 +107,10 @@ export class ControlDeckComponent {
 
   protected onStep(parameter: ExposureParameter, direction: -1 | 1): void {
     this.store.nudge(parameter, direction);
+  }
+
+  protected onToggleLock(parameter: ExposureParameter): void {
+    this.store.toggleLock(parameter);
   }
 
   protected reset(): void {

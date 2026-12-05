@@ -8,7 +8,7 @@ import { formatStops } from '@core/utils/ev.utils';
 import { formatFocalLength } from '@core/utils/format.utils';
 import { clamp } from '@core/utils/math.utils';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
-import { NOISE_TEXTURE_URL } from './noise-texture';
+import { CHROMA_NOISE_TEXTURE_URL, NOISE_TEXTURE_URL } from './noise-texture';
 
 /** Fixed star field; positions are illustration data, not simulation state. */
 const STARS: readonly (readonly [number, number, number])[] = [
@@ -129,8 +129,12 @@ export class SceneViewportComponent {
     return { color: '#000000', opacity: clamp((-error - 1) / 10, 0, 0.6) };
   });
 
-  protected readonly noiseOpacity = computed(() => clamp(this.analysis().noise * 0.5, 0, 0.5));
+  protected readonly noiseOpacity = computed(() => clamp(this.analysis().noise * 0.68, 0, 0.68));
+  protected readonly chromaNoiseOpacity = computed(() =>
+    clamp((this.analysis().noise - 0.28) * 0.44, 0, 0.28),
+  );
   protected readonly noiseTexture = NOISE_TEXTURE_URL;
+  protected readonly chromaNoiseTexture = CHROMA_NOISE_TEXTURE_URL;
   protected readonly stars = STARS;
   protected readonly crosswalk = CROSSWALK;
 }

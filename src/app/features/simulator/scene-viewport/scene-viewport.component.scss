@@ -49,7 +49,13 @@
 
 .scene__noise {
   background-repeat: repeat;
+  background-size: 140px 140px;
   mix-blend-mode: overlay;
+}
+
+.scene__noise--chroma {
+  background-size: 160px 160px;
+  mix-blend-mode: color;
 }
 
 .scene__vignette {

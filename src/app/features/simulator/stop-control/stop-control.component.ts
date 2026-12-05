@@ -29,11 +29,15 @@ export class StopControlComponent {
   readonly effectPercent = input.required<number>();
   readonly canDecrease = input(false);
   readonly canIncrease = input(false);
+  readonly locked = input(false);
+  readonly lockedLabel = input.required<string>();
+  readonly lockLabel = input.required<string>();
   readonly stepDownLabel = input.required<string>();
   readonly stepUpLabel = input.required<string>();
 
   readonly valueChange = output<number>();
   readonly step = output<-1 | 1>();
+  readonly lockToggle = output<void>();
 
   protected readonly controlId = computed(() => `control-${this.parameter()}`);
   protected readonly minLabel = computed(() => this.stops()[0]?.label ?? '');
@@ -47,6 +51,10 @@ export class StopControlComponent {
   );
 
   protected onInput(event: Event): void {
+    if (this.locked()) {
+      return;
+    }
+
     const slider = event.target as HTMLInputElement;
     const stop = this.stops()[Number(slider.value)];
     if (stop) {
@@ -55,6 +63,14 @@ export class StopControlComponent {
   }
 
   protected onStep(direction: -1 | 1): void {
+    if (this.locked()) {
+      return;
+    }
+
     this.step.emit(direction);
+  }
+
+  protected onToggleLock(): void {
+    this.lockToggle.emit();
   }
 }

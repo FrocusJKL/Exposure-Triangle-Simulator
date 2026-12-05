@@ -33,10 +33,14 @@
         [effectPercent]="control.effectPercent"
         [canDecrease]="control.canDecrease"
         [canIncrease]="control.canIncrease"
+        [locked]="control.locked"
+        [lockedLabel]="control.lockedLabel"
+        [lockLabel]="control.lockLabel"
         [stepDownLabel]="control.stepDownLabel"
         [stepUpLabel]="control.stepUpLabel"
         (valueChange)="onValue(control.parameter, $event)"
         (step)="onStep(control.parameter, $event)"
+        (lockToggle)="onToggleLock(control.parameter)"
       />
     }
   </div>

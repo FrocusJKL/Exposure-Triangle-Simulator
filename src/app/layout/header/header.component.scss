@@ -26,7 +26,7 @@
   padding-block: var(--space-3);
 }
 
-@include from("md") {
+@include from("lg") {
   .header__inner {
     grid-template-columns: auto 1fr auto;
     grid-template-areas: "brand nav actions";
@@ -96,7 +96,7 @@
   display: none;
 }
 
-@include from("md") {
+@include from("lg") {
   .nav {
     width: auto;
     justify-self: center;

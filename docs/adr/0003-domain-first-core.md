@@ -8,8 +8,8 @@ Accepted.
 
 The exposure triangle is easy to fake with lookup tables, but a simulator that teaches the concept
 must explain _why_ a change affects the image. Mixing physics into components would make the
-behaviour hard to test and impossible to reuse for future features (sensor comparison, RAW
-simulation, challenges).
+behaviour hard to test and impossible to reuse for future features of this product (sensor
+comparison, RAW simulation, challenges).
 
 ## Decision
 

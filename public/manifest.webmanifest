@@ -1,7 +1,7 @@
 {
-  "name": "Exposure Triangle — Interactive Photography Simulator",
-  "short_name": "Exposure Triangle",
-  "description": "Learn how aperture, shutter speed and ISO shape a photograph with a hands-on, interactive simulator.",
+  "name": "Photography Studio — Interactive Photography Lab",
+  "short_name": "Photo Studio",
+  "description": "A growing studio of interactive photography tools. Start with the exposure triangle and explore depth, colour, lenses and sensors.",
   "display": "standalone",
   "scope": "./",
   "start_url": "./",

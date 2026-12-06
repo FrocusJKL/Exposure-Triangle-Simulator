@@ -1,0 +1,141 @@
+<section class="page studio">
+  <div class="container">
+    <header class="hero">
+      <div class="hero__copy">
+        <p class="eyebrow">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          {{ 'home.eyebrow' | translate: i18n.locale() }}
+        </p>
+        <h1>{{ 'home.title' | translate: i18n.locale() }}</h1>
+        <p class="lede">{{ 'home.subtitle' | translate: i18n.locale() }}</p>
+
+        <div class="hero__actions">
+          <a class="button button--primary" routerLink="/exposure-triangle">
+            <span>{{ 'home.cta.exposure' | translate: i18n.locale() }}</span>
+            <app-icon name="arrow-right" [size]="18" />
+          </a>
+          <a class="button button--ghost" routerLink="/exposure-triangle/guide">
+            {{ 'home.cta.guide' | translate: i18n.locale() }}
+          </a>
+        </div>
+
+        <ul class="facts">
+          @for (fact of facts; track fact.key) {
+            <li class="fact">
+              <span class="fact__icon" aria-hidden="true">
+                <app-icon [name]="fact.icon" [size]="16" />
+              </span>
+              {{ fact.key | translate: i18n.locale() }}
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="hero__preview" aria-hidden="true">
+        <div class="preview">
+          <span class="preview__ring preview__ring--outer"></span>
+          <span class="preview__ring preview__ring--middle"></span>
+          <span class="preview__ring preview__ring--inner"></span>
+          <span class="preview__glow"></span>
+
+          <span class="preview__chip preview__chip--iso">ISO 400</span>
+          <span class="preview__chip preview__chip--aperture">f/2.8</span>
+          <span class="preview__chip preview__chip--shutter">1/125 s</span>
+
+          <div class="preview__readout">
+            <span class="preview__label">EV</span>
+            <strong class="preview__value">±0.0</strong>
+            <span class="preview__state">{{
+              'home.preview.balanced' | translate: i18n.locale()
+            }}</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="modules" aria-labelledby="modules-title">
+      <div class="modules__head">
+        <h2 id="modules-title">{{ 'home.modules.title' | translate: i18n.locale() }}</h2>
+        <p>{{ 'home.modules.subtitle' | translate: i18n.locale() }}</p>
+      </div>
+
+      <div class="modules__group">
+        <h3 class="modules__label">{{ 'home.modules.available' | translate: i18n.locale() }}</h3>
+
+        <div class="module-grid module-grid--available">
+          @for (studioModule of availableModules; track studioModule.id) {
+            <a class="module-card module-card--available" [routerLink]="studioModule.route">
+              <div class="module-card__top">
+                <span class="module-card__icon" aria-hidden="true">
+                  <app-icon [name]="studioModule.icon" [size]="24" />
+                </span>
+                <span class="module-card__status module-card__status--available">
+                  {{ statusKeys[studioModule.status] | translate: i18n.locale() }}
+                </span>
+              </div>
+
+              <h3>{{ studioModule.nameKey | translate: i18n.locale() }}</h3>
+              <p>{{ studioModule.summaryKey | translate: i18n.locale() }}</p>
+
+              <div class="module-card__footer">
+                <span class="module-card__category">
+                  {{ categoryKeys[studioModule.category] | translate: i18n.locale() }}
+                </span>
+                <span class="module-card__launch">
+                  {{ 'home.module.launch' | translate: i18n.locale() }}
+                  <app-icon name="arrow-right" [size]="16" />
+                </span>
+              </div>
+            </a>
+          }
+        </div>
+      </div>
+
+      <div class="modules__group">
+        <h3 class="modules__label">{{ 'home.modules.planned' | translate: i18n.locale() }}</h3>
+
+        <div class="module-grid">
+          @for (studioModule of plannedModules; track studioModule.id) {
+            <article class="module-card module-card--planned">
+              <div class="module-card__top">
+                <span class="module-card__icon" aria-hidden="true">
+                  <app-icon [name]="studioModule.icon" [size]="22" />
+                </span>
+                <span class="module-card__status">
+                  {{ statusKeys[studioModule.status] | translate: i18n.locale() }}
+                </span>
+              </div>
+
+              <h3>{{ studioModule.nameKey | translate: i18n.locale() }}</h3>
+              <p>{{ studioModule.summaryKey | translate: i18n.locale() }}</p>
+
+              <div class="module-card__footer">
+                <span class="module-card__category">
+                  {{ categoryKeys[studioModule.category] | translate: i18n.locale() }}
+                </span>
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="blueprint" aria-labelledby="blueprint-title">
+      <div class="blueprint__copy">
+        <h2 id="blueprint-title">{{ 'home.architecture.title' | translate: i18n.locale() }}</h2>
+        <p>{{ 'home.architecture.body' | translate: i18n.locale() }}</p>
+      </div>
+
+      <ul class="blueprint__list">
+        @for (item of architecture; track item.key) {
+          <li class="blueprint__item">
+            <span class="blueprint__icon" aria-hidden="true">
+              <app-icon [name]="item.icon" [size]="18" />
+            </span>
+            {{ item.key | translate: i18n.locale() }}
+          </li>
+        }
+      </ul>
+    </section>
+  </div>
+</section>

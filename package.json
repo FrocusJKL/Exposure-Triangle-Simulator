@@ -1,7 +1,7 @@
 {
-  "name": "exposure-triangle-simulator",
-  "version": "0.1.0",
-  "description": "An interactive, bilingual simulator for mastering the photographic exposure triangle.",
+  "name": "photography-studio",
+  "version": "0.2.0",
+  "description": "An interactive, bilingual photography learning studio. The Exposure Triangle simulator is the first module.",
   "private": true,
   "scripts": {
     "ng": "ng",

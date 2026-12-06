@@ -30,8 +30,9 @@ export class HeaderComponent {
   protected readonly i18n = inject(I18nService);
 
   protected readonly links: readonly NavLink[] = [
-    { path: '/', key: 'nav.simulator' },
-    { path: '/learn', key: 'nav.learn' },
-    { path: '/guide', key: 'nav.guide' },
+    { path: '/', key: 'nav.studio' },
+    { path: '/exposure-triangle', key: 'nav.exposure' },
+    { path: '/exposure-triangle/learn', key: 'nav.learn' },
+    { path: '/exposure-triangle/guide', key: 'nav.guide' },
   ];
 }

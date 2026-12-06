@@ -1,30 +1,32 @@
 import { Routes } from '@angular/router';
-import { SimulatorPage } from '@pages/simulator/simulator.page';
+import { StudioPage } from '@pages/studio/studio.page';
 
 /**
- * The simulator is the landing experience, so it ships in the initial bundle.
- * Secondary pages are lazy-loaded to keep the first paint small.
+ * Photography Studio routing.
+ *
+ * The studio home is the landing experience. Every tool is a lazy-loaded module
+ * route group, so the first paint only ships the shell and the catalogue.
  */
 export const routes: Routes = [
   {
     path: '',
-    component: SimulatorPage,
-    title: 'Exposure Triangle — Interactive Photography Simulator',
+    component: StudioPage,
+    title: 'Photography Studio — Interactive photography lab',
   },
   {
-    path: 'learn',
-    loadComponent: () => import('@pages/learn/learn.page').then((module) => module.LearnPage),
-    title: 'Learning lab — Exposure Triangle',
+    path: 'exposure-triangle',
+    loadChildren: () =>
+      import('@modules/exposure-triangle/exposure-triangle.routes').then(
+        (module) => module.EXPOSURE_TRIANGLE_ROUTES,
+      ),
   },
-  {
-    path: 'guide',
-    loadComponent: () => import('@pages/guide/guide.page').then((module) => module.GuidePage),
-    title: 'Field guide — Exposure Triangle',
-  },
+  { path: 'simulator', redirectTo: 'exposure-triangle', pathMatch: 'full' },
+  { path: 'learn', redirectTo: 'exposure-triangle/learn', pathMatch: 'full' },
+  { path: 'guide', redirectTo: 'exposure-triangle/guide', pathMatch: 'full' },
   {
     path: '**',
     loadComponent: () =>
       import('@pages/not-found/not-found.page').then((module) => module.NotFoundPage),
-    title: 'Frame not found — Exposure Triangle',
+    title: 'Frame not found — Photography Studio',
   },
 ];

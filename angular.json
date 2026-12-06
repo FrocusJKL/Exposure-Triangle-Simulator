@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "exposure-triangle": {
+    "photography-studio": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -64,10 +64,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "exposure-triangle:build:production"
+              "buildTarget": "photography-studio:build:production"
             },
             "development": {
-              "buildTarget": "exposure-triangle:build:development"
+              "buildTarget": "photography-studio:build:development"
             }
           },
           "defaultConfiguration": "development"

@@ -7,11 +7,12 @@ import { Locale } from '../models/preferences.model';
  * is typed against it, so a missing Spanish string is a compile-time error.
  */
 export const EN = {
-  'app.name': 'Exposure Triangle',
-  'app.tagline': 'Photography simulator',
+  'app.name': 'Photography Studio',
+  'app.tagline': 'Interactive photography lab',
 
   'nav.label': 'Primary navigation',
-  'nav.simulator': 'Simulator',
+  'nav.studio': 'Studio',
+  'nav.exposure': 'Exposure Triangle',
   'nav.learn': 'Learning lab',
   'nav.guide': 'Guide',
 
@@ -20,11 +21,74 @@ export const EN = {
   'actions.switchToLight': 'Switch to light theme',
   'actions.language': 'Interface language',
 
-  'footer.builtWith': 'Built with Angular 20, signals and standalone components.',
-  'footer.tagline': 'A learning tool for photographers.',
+  'footer.builtWith': 'Built with Angular 20, signals and lazy-loaded modules.',
+  'footer.tagline': 'A growing studio for learning photography.',
   'footer.rights': 'All rights reserved.',
 
-  'simulator.eyebrow': 'Interactive photography lab',
+  'home.eyebrow': 'Photography Studio',
+  'home.title': 'Learn photography by changing the frame.',
+  'home.subtitle':
+    'A growing studio of focused, interactive tools. Start with the exposure triangle, then explore depth, colour, lenses and sensors as each module opens.',
+  'home.cta.exposure': 'Open Exposure Triangle',
+  'home.cta.guide': 'Read the field guide',
+  'home.fact.physics': 'Physics-based models',
+  'home.fact.bilingual': 'English and Spanish',
+  'home.fact.offline': 'Offline-ready PWA',
+  'home.preview.balanced': 'Balanced',
+  'home.modules.title': 'Modules',
+  'home.modules.subtitle':
+    'One shell, one design system and one shared photography core. Each tool owns its domain and loads only when you open it.',
+  'home.modules.available': 'Available now',
+  'home.modules.planned': 'On the roadmap',
+  'home.module.launch': 'Launch module',
+  'home.architecture.title': 'Built to grow without becoming a monolith.',
+  'home.architecture.body':
+    'Every module is a lazy-loaded route with its own pages and features. The studio shell, theme, i18n and shared UI stay in one place, so a new photographic tool inherits the product instead of rebuilding it.',
+  'home.architecture.shell': 'Shared shell and design system',
+  'home.architecture.domains': 'Isolated module domains',
+  'home.architecture.routes': 'Lazy-loaded module routes',
+
+  'module.status.available': 'Available',
+  'module.status.planned': 'Planned',
+  'module.category.exposure': 'Exposure',
+  'module.category.optics': 'Optics',
+  'module.category.color': 'Color',
+  'module.category.analysis': 'Analysis',
+  'module.category.sensor': 'Sensor',
+  'module.category.practice': 'Practice',
+
+  'module.exposure-triangle.name': 'Exposure Triangle',
+  'module.exposure-triangle.summary':
+    'Balance aperture, shutter speed and ISO and see how each stop changes light, depth and motion.',
+  'module.depth-of-field.name': 'Depth of Field Calculator',
+  'module.depth-of-field.summary':
+    'Predict what stays sharp from focus distance, aperture and focal length.',
+  'module.white-balance.name': 'White Balance Simulator',
+  'module.white-balance.summary':
+    'Shift the colour of light and learn how the camera neutralises a scene.',
+  'module.histogram-explorer.name': 'Histogram Explorer',
+  'module.histogram-explorer.summary':
+    'Read tonal distribution, clipping and contrast like a photographer.',
+  'module.focal-length.name': 'Focal Length Visualizer',
+  'module.focal-length.summary':
+    'Compare how 24 mm and 85 mm change framing, compression and working distance.',
+  'module.lens-comparison.name': 'Lens Comparison',
+  'module.lens-comparison.summary':
+    'Put two lenses side by side: field of view, maximum aperture and rendering.',
+  'module.sensor-size.name': 'Sensor Size Comparison',
+  'module.sensor-size.summary':
+    'See how full frame, APS-C and medium format change light, depth and perspective.',
+  'module.color-temperature.name': 'Color Temperature Simulator',
+  'module.color-temperature.summary': 'Explore kelvin, tint and mixed lighting before you shoot.',
+  'module.perspective.name': 'Perspective Simulator',
+  'module.perspective.summary':
+    'Move the camera and watch foreground, background and compression respond.',
+  'module.crop-factor.name': 'Crop Factor Calculator',
+  'module.crop-factor.summary': 'Convert focal length and aperture between sensor formats.',
+  'module.camera-settings.name': 'Camera Settings Playground',
+  'module.camera-settings.summary': 'Practise full camera setups against real shooting scenarios.',
+
+  'simulator.eyebrow': 'Exposure Triangle · Module 01',
   'simulator.title': 'See what every stop actually does.',
   'simulator.subtitle':
     'Adjust aperture, shutter speed and ISO, then watch light, depth and motion respond in real time.',
@@ -100,7 +164,7 @@ export const EN = {
   'units.px': 'px',
   'units.mm': 'mm',
 
-  'learn.eyebrow': 'Learning lab',
+  'learn.eyebrow': 'Exposure Triangle · Learning lab',
   'learn.title': 'Practice with intent.',
   'learn.subtitle':
     'Guided briefs turn the triangle into decisions: what to freeze, what to blur and how much noise you can live with.',
@@ -115,7 +179,7 @@ export const EN = {
   'learn.note':
     'The first four briefs are in calibration. They will appear here once the evaluator ships.',
 
-  'guide.eyebrow': 'Field guide',
+  'guide.eyebrow': 'Exposure Triangle · Field guide',
   'guide.title': 'Three controls, one exposure.',
   'guide.subtitle':
     'The same amount of light can be captured in very different ways. These are the three dials that decide how.',
@@ -137,7 +201,7 @@ export const EN = {
 
   'notFound.title': 'Frame not found.',
   'notFound.body': 'The page you are looking for is outside the frame.',
-  'notFound.action': 'Back to the simulator',
+  'notFound.action': 'Back to the studio',
 
   'preset.interior.name': 'Interior',
   'preset.interior.description': 'Window light and warm lamps at ISO 800.',
@@ -175,11 +239,12 @@ export const EN = {
 export type TranslationKey = keyof typeof EN;
 
 export const ES: Record<TranslationKey, string> = {
-  'app.name': 'Triángulo de exposición',
-  'app.tagline': 'Simulador de fotografía',
+  'app.name': 'Estudio de fotografía',
+  'app.tagline': 'Laboratorio fotográfico interactivo',
 
   'nav.label': 'Navegación principal',
-  'nav.simulator': 'Simulador',
+  'nav.studio': 'Estudio',
+  'nav.exposure': 'Triángulo de exposición',
   'nav.learn': 'Laboratorio',
   'nav.guide': 'Guía',
 
@@ -188,11 +253,77 @@ export const ES: Record<TranslationKey, string> = {
   'actions.switchToLight': 'Cambiar al tema claro',
   'actions.language': 'Idioma de la interfaz',
 
-  'footer.builtWith': 'Construido con Angular 20, signals y componentes standalone.',
-  'footer.tagline': 'Una herramienta de aprendizaje para fotógrafos.',
+  'footer.builtWith': 'Construido con Angular 20, signals y módulos con carga diferida.',
+  'footer.tagline': 'Un estudio en crecimiento para aprender fotografía.',
   'footer.rights': 'Todos los derechos reservados.',
 
-  'simulator.eyebrow': 'Laboratorio fotográfico interactivo',
+  'home.eyebrow': 'Estudio de fotografía',
+  'home.title': 'Aprende fotografía cambiando el encuadre.',
+  'home.subtitle':
+    'Un estudio en crecimiento con herramientas interactivas y enfocadas. Empieza por el triángulo de exposición y explora después la profundidad, el color, los objetivos y los sensores a medida que se abran los módulos.',
+  'home.cta.exposure': 'Abrir el triángulo de exposición',
+  'home.cta.guide': 'Leer la guía de campo',
+  'home.fact.physics': 'Modelos basados en física',
+  'home.fact.bilingual': 'Inglés y español',
+  'home.fact.offline': 'PWA lista sin conexión',
+  'home.preview.balanced': 'Equilibrada',
+  'home.modules.title': 'Módulos',
+  'home.modules.subtitle':
+    'Un shell, un sistema de diseño y un núcleo fotográfico compartido. Cada herramienta domina su propio dominio y solo se carga cuando la abres.',
+  'home.modules.available': 'Disponible ahora',
+  'home.modules.planned': 'En la hoja de ruta',
+  'home.module.launch': 'Abrir módulo',
+  'home.architecture.title': 'Diseñado para crecer sin convertirse en un monolito.',
+  'home.architecture.body':
+    'Cada módulo es una ruta con carga diferida, con sus propias páginas y features. El shell del estudio, el tema, la i18n y la UI compartida viven en un solo lugar, así que una nueva herramienta hereda el producto en lugar de reconstruirlo.',
+  'home.architecture.shell': 'Shell y sistema de diseño compartidos',
+  'home.architecture.domains': 'Dominios de módulo aislados',
+  'home.architecture.routes': 'Rutas de módulo con carga diferida',
+
+  'module.status.available': 'Disponible',
+  'module.status.planned': 'Planificado',
+  'module.category.exposure': 'Exposición',
+  'module.category.optics': 'Óptica',
+  'module.category.color': 'Color',
+  'module.category.analysis': 'Análisis',
+  'module.category.sensor': 'Sensor',
+  'module.category.practice': 'Práctica',
+
+  'module.exposure-triangle.name': 'Triángulo de exposición',
+  'module.exposure-triangle.summary':
+    'Equilibra apertura, velocidad de obturación e ISO y descubre cómo cada paso cambia la luz, la profundidad y el movimiento.',
+  'module.depth-of-field.name': 'Calculadora de profundidad de campo',
+  'module.depth-of-field.summary':
+    'Predice qué queda nítido a partir de la distancia de enfoque, la apertura y la distancia focal.',
+  'module.white-balance.name': 'Simulador de balance de blancos',
+  'module.white-balance.summary':
+    'Desplaza el color de la luz y aprende cómo la cámara neutraliza una escena.',
+  'module.histogram-explorer.name': 'Explorador de histogramas',
+  'module.histogram-explorer.summary':
+    'Lee la distribución tonal, el recorte y el contraste como un fotógrafo.',
+  'module.focal-length.name': 'Visualizador de distancia focal',
+  'module.focal-length.summary':
+    'Compara cómo 24 mm y 85 mm cambian el encuadre, la compresión y la distancia de trabajo.',
+  'module.lens-comparison.name': 'Comparador de objetivos',
+  'module.lens-comparison.summary':
+    'Enfrenta dos objetivos: campo de visión, apertura máxima y renderizado.',
+  'module.sensor-size.name': 'Comparador de tamaños de sensor',
+  'module.sensor-size.summary':
+    'Observa cómo el formato completo, APS-C y el medio formato cambian la luz, la profundidad y la perspectiva.',
+  'module.color-temperature.name': 'Simulador de temperatura de color',
+  'module.color-temperature.summary':
+    'Explora los kelvin, el matiz y las luces mixtas antes de disparar.',
+  'module.perspective.name': 'Simulador de perspectiva',
+  'module.perspective.summary':
+    'Mueve la cámara y observa cómo responden el primer plano, el fondo y la compresión.',
+  'module.crop-factor.name': 'Calculadora de factor de recorte',
+  'module.crop-factor.summary':
+    'Convierte la distancia focal y la apertura entre formatos de sensor.',
+  'module.camera-settings.name': 'Laboratorio de ajustes de cámara',
+  'module.camera-settings.summary':
+    'Practica configuraciones completas de cámara con escenarios reales de disparo.',
+
+  'simulator.eyebrow': 'Triángulo de exposición · Módulo 01',
   'simulator.title': 'Descubre qué hace cada paso de luz.',
   'simulator.subtitle':
     'Ajusta apertura, velocidad de obturación e ISO y observa cómo responden la luz, la profundidad y el movimiento en tiempo real.',
@@ -268,7 +399,7 @@ export const ES: Record<TranslationKey, string> = {
   'units.px': 'px',
   'units.mm': 'mm',
 
-  'learn.eyebrow': 'Laboratorio de aprendizaje',
+  'learn.eyebrow': 'Triángulo de exposición · Laboratorio',
   'learn.title': 'Practica con intención.',
   'learn.subtitle':
     'Los ejercicios guiados convierten el triángulo en decisiones: qué congelar, qué desenfocar y cuánto ruido puedes tolerar.',
@@ -282,7 +413,7 @@ export const ES: Record<TranslationKey, string> = {
   'learn.note':
     'Los cuatro primeros retos están en calibración. Aparecerán aquí cuando el evaluador esté listo.',
 
-  'guide.eyebrow': 'Guía de campo',
+  'guide.eyebrow': 'Triángulo de exposición · Guía de campo',
   'guide.title': 'Tres controles, una exposición.',
   'guide.subtitle':
     'La misma cantidad de luz se puede capturar de formas muy distintas. Estos son los tres controles que deciden cómo.',
@@ -304,7 +435,7 @@ export const ES: Record<TranslationKey, string> = {
 
   'notFound.title': 'Fotograma no encontrado.',
   'notFound.body': 'La página que buscas queda fuera del encuadre.',
-  'notFound.action': 'Volver al simulador',
+  'notFound.action': 'Volver al estudio',
 
   'preset.interior.name': 'Interior',
   'preset.interior.description': 'Luz de ventana y lámparas cálidas a ISO 800.',

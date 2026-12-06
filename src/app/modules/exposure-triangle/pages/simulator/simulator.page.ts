@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { I18nService } from '@core/services/i18n.service';
-import { ControlDeckComponent } from '@features/simulator/control-deck/control-deck.component';
-import { ExifPanelComponent } from '@features/simulator/exif-panel/exif-panel.component';
-import { ExposureMeterComponent } from '@features/simulator/exposure-meter/exposure-meter.component';
-import { HistogramPanelComponent } from '@features/simulator/histogram-panel/histogram-panel.component';
-import { PresetPickerComponent } from '@features/simulator/preset-picker/preset-picker.component';
-import { SceneViewportComponent } from '@features/simulator/scene-viewport/scene-viewport.component';
-import { TeachingHintComponent } from '@features/simulator/teaching-hint/teaching-hint.component';
+import { ControlDeckComponent } from '@modules/exposure-triangle/features/control-deck/control-deck.component';
+import { ExifPanelComponent } from '@modules/exposure-triangle/features/exif-panel/exif-panel.component';
+import { ExposureMeterComponent } from '@modules/exposure-triangle/features/exposure-meter/exposure-meter.component';
+import { HistogramPanelComponent } from '@modules/exposure-triangle/features/histogram-panel/histogram-panel.component';
+import { PresetPickerComponent } from '@modules/exposure-triangle/features/preset-picker/preset-picker.component';
+import { SceneViewportComponent } from '@modules/exposure-triangle/features/scene-viewport/scene-viewport.component';
+import { TeachingHintComponent } from '@modules/exposure-triangle/features/teaching-hint/teaching-hint.component';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
 
 @Component({

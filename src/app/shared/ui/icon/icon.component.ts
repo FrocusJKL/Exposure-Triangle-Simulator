@@ -15,7 +15,12 @@ export type IconName =
   | 'reset'
   | 'lock'
   | 'check'
-  | 'alert';
+  | 'alert'
+  | 'droplet'
+  | 'thermometer'
+  | 'frame'
+  | 'crop'
+  | 'sliders';
 
 /**
  * Inline SVG icon set. Keeping icons as code avoids an icon font, a network
@@ -113,6 +118,38 @@ export type IconName =
           <path d="M12 3 2.5 20h19L12 3Z"></path>
           <path d="M12 9v5"></path>
           <path d="M12 17.5h.01"></path>
+        }
+        @case ('droplet') {
+          <path d="M12 3.5c3.2 3.4 5.5 6.2 5.5 9a5.5 5.5 0 1 1-11 0c0-2.8 2.3-5.6 5.5-9Z"></path>
+          <path d="M9.5 13.2a2.7 2.7 0 0 0 2.7 2.7"></path>
+        }
+        @case ('thermometer') {
+          <path d="M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0Z"></path>
+          <path d="M12 9v5.5"></path>
+          <path d="M17 7h3"></path>
+          <path d="M17 11h3"></path>
+        }
+        @case ('frame') {
+          <path d="M8 3H5a2 2 0 0 0-2 2v3"></path>
+          <path d="M16 3h3a2 2 0 0 1 2 2v3"></path>
+          <path d="M21 16v3a2 2 0 0 1-2 2h-3"></path>
+          <path d="M8 21H5a2 2 0 0 1-2-2v-3"></path>
+          <path d="m7 17 10-10"></path>
+        }
+        @case ('crop') {
+          <path d="M6 2v14a2 2 0 0 0 2 2h14"></path>
+          <path d="M2 6h14a2 2 0 0 1 2 2v14"></path>
+        }
+        @case ('sliders') {
+          <path d="M4 6h9"></path>
+          <path d="M17 6h3"></path>
+          <path d="M4 12h3"></path>
+          <path d="M11 12h9"></path>
+          <path d="M4 18h11"></path>
+          <path d="M19 18h1"></path>
+          <circle cx="15" cy="6" r="2"></circle>
+          <circle cx="9" cy="12" r="2"></circle>
+          <circle cx="17" cy="18" r="2"></circle>
         }
       }
     </svg>
